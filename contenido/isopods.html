@@ -1,16 +1,22 @@
 <!-- Contenido de la página de ISOPODS.
      Para cambiar un texto, editalo acá y después ejecutá: python armar_web.py
      Las fotos están en img/ y empiezan todas con "isopods". -->
-<p>Isopods son protectores auditivos pasivos de atenuación variable, creados porque, al momento de desarrollar la idea, no existían opciones de este tipo accesibles y cómodas para el público masivo.</p>
-<p>La atenuación se obtiene con dos cámaras de resonancia acopladas y se varía según el nivel de presión sonora del ambiente, girando la tapa.</p>
-<p>La idea original, el diseño 3D y la mayor parte del desarrollo estuvieron a mi cargo, dentro de un equipo de tres personas. El proyecto se realizó en 2023 para la materia Administración Estratégica de Empresas e incluyó prototipos impresos en resina 3D, un estudio de mercado y un plan de negocio.</p>
-<p><a class="boton" href="../img/isopods-presentacion.pdf">Ver la presentación (PDF)</a></p>
+<p class="boton-portada"><a class="boton" href="../img/isopods-presentacion.pdf">Ver la presentación (PDF)</a></p>
+<img class="portada" src="../img/isopods-portada.webp" alt="Protector Isopods con el logo en la tapa" width="1264" height="1250">
 
 <div class="iso">
 
+  <section class="intro">
+    <p class="grande">Isopods son protectores auditivos pasivos de atenuación variable, creados porque, al momento de desarrollar la idea, no existían opciones de este tipo accesibles y cómodas para el público masivo.</p>
+    <dl class="datos-proyecto">
+      <div><dt>Contexto</dt><dd>Trabajo grupal para la materia Administración Estratégica de Empresas, 2023</dd></div>
+      <div><dt>Alcance</dt><dd>Prototipos en resina 3D, estudio de mercado y plan de negocio</dd></div>
+    </dl>
+  </section>
+
   <section>
     <h2>Principio de funcionamiento</h2>
-    <p>Al girar, la tapa abre o cierra los orificios laterales. Eso modifica el acoplamiento de las cámaras con el exterior y, con él, la atenuación. El corte muestra los elementos acústicos del diseño.</p>
+    <p>La atenuación se obtiene con dos cámaras de resonancia acopladas. Al girar, la tapa abre o cierra los orificios laterales. Eso modifica el acoplamiento de las cámaras con el exterior y, con él, la atenuación.</p>
     <div class="corte">
       <div class="corte-foto">
         <img src="../img/isopods-corte.webp" alt="Protector cortado al medio, con las dos cámaras y el conducto a la vista" width="1000" height="1200">
@@ -37,13 +43,13 @@
 
   <section>
     <h2>Diseño y fabricación</h2>
-    <img class="ancha" src="../img/isopods-despiece.webp" alt="Despiece del protector: punta, filtro, cuerpo, sellos y tapa" width="1600" height="1000" loading="lazy">
+    <img class="ancha" src="../img/isopods-despiece.webp" alt="Despiece del protector: punta, filtro, cuerpo, sellos y tapa" width="1554" height="1292" loading="lazy">
     <p>De izquierda a derecha: punta de silicona, filtro acústico, cuerpo, sellos de goma y tapa giratoria. El cuerpo y la tapa se fabrican por impresión 3D en resina (SLA). Los sellos cierran los orificios laterales y una bolilla de calce a presión fija la posición de la tapa.</p>
     <div class="fotos">
-      <img src="../img/isopods-3.webp" alt="Protector de frente, con el orificio lateral a la vista" width="1000" height="1000" loading="lazy">
-      <img src="../img/isopods-1.webp" alt="Cuerpo sin la punta de silicona" width="1000" height="1000" loading="lazy">
+      <img src="../img/isopods-1.webp" alt="Detalle de la malla del filtro acústico" width="1000" height="1000" loading="lazy">
+      <img src="../img/isopods-2.webp" alt="Detalle de un orificio lateral abierto" width="1000" height="1000" loading="lazy">
+      <img src="../img/isopods-3.webp" alt="Cuerpo y tapa de perfil" width="1000" height="1000" loading="lazy">
       <img src="../img/isopods-4.webp" alt="Interior de la tapa, con las muescas y la bolilla" width="1000" height="1000" loading="lazy">
-      <img src="../img/isopods-2.webp" alt="Protector visto desde arriba, con el logo en la tapa" width="1000" height="1000" loading="lazy">
     </div>
   </section>
 
@@ -111,18 +117,35 @@
 </div>
 
 <style>
-  /* Estilos que usa solo esta página.
-     La foto y la presentación van arriba en dos columnas; el resto ocupa todo el ancho. */
-  .ficha { grid-template-rows: repeat(6, auto) 1fr; row-gap: 0; }
-  .ficha > .foto { grid-row: 1 / span 7; }
-  .ficha > div:last-child { display: contents; }
-  .ficha > div:last-child > :not(.iso) { grid-column: 2; }
+  /* Estilos que usa solo esta página */
+
+  /* Portada: el texto a la izquierda y el render, sin fondo, grande a la derecha */
+  main { overflow: clip; }
+  .ficha { display: block; padding-top: 0; }
+  .ficha > .foto { display: none; }   /* la foto cuadrada se usa solo en el inicio */
+  .ficha > div:last-child { display: grid; grid-template-columns: 34% 1fr; grid-template-rows: 1fr auto auto auto 1fr; }
+  .ficha h1 { grid-row: 2; font-size: clamp(48px, 5.8vw, 96px); }
+  .ficha .temas { display: none; }
+  .ficha .resumen { grid-row: 3; font-size: clamp(20px, 2vw, 27px); line-height: 1.3; margin: 18px 0 26px; }
+  .ficha .boton-portada { grid-row: 4; margin: 0; }
+  .ficha h1, .ficha .resumen, .ficha .boton-portada { grid-column: 1; position: relative; z-index: 1; }
+  .portada { grid-area: 1 / 2 / 6 / 3; width: min(100%, 780px); height: auto; justify-self: end; }
+  /* En modo oscuro, una luz detrás para que el negro del producto no se pierda */
+  .oscuro .portada, .oscuro .ancha, .oscuro .corte-foto { background: radial-gradient(closest-side, #b9c6cb, #7f9097 45%, transparent); }
+
+  /* Introducción */
+  .grande { font-size: clamp(22px, 2.5vw, 32px); line-height: 1.3; max-width: 34em; text-wrap: pretty; }
+  .datos-proyecto { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 40px; margin: 32px 0 0; }
+  .datos-proyecto div { border-top: 2px solid var(--acento); padding-top: 12px; }
+  .datos-proyecto dt { font-weight: 700; }
+  .datos-proyecto dd { margin: 4px 0 0; }
+
   .iso { grid-column: 1 / -1; }
   .iso section { padding-top: clamp(48px, 7vw, 88px); }
   .iso h2 { margin-bottom: 14px; }
   .iso h3 { margin: 28px 0 12px; }
   .iso img { width: 100%; height: auto; }
-  .iso .ancha { margin: 22px 0 16px; }
+  .iso .ancha { width: min(100%, 920px); margin: 10px auto 16px; }
   .iso .nota { font-size: 15px; margin-top: 14px; }
 
   /* Corte con números */
@@ -156,8 +179,9 @@
   .barras dd.otra::before { background: var(--acero); }
 
   @media (max-width: 640px) {
-    .ficha > .foto { grid-row: auto; margin-bottom: 24px; }
-    .ficha > div:last-child > :not(.iso) { grid-column: 1; }
+    .ficha > div:last-child { display: block; padding-top: 12px; }
+    .portada { width: 100%; margin: 20px 0 0; }
+    .datos-proyecto { grid-template-columns: 1fr; }
     .corte, .dos, .numeros { grid-template-columns: 1fr; }
     .fotos { grid-template-columns: 1fr 1fr; }
   }
