@@ -18,8 +18,8 @@
 }
 .gris {
   color-scheme: light;
-  --fondo: #e6e6e6;  --texto: #1b2027;  --suave: #1d4d5a;
-  --panel: #d5d6d7;  --pie: #17323b;    --aviso: #f3f1ed;
+  --fondo: #e8e6e3;  --texto: #1b2027;  --suave: #1d4d5a;
+  --panel: #d8d6d2;  --pie: #17323b;    --aviso: #f3f1ed;
 }
 
 /* ===== GENERAL ===== */
