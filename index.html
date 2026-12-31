@@ -2,10 +2,99 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Axel Senn</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axel Senn | Portfolio de sonido</title>
+  <meta name="description" content="Portfolio de Axel Senn, estudiante de Ingeniería de Sonido.">
+  <!-- Tipografía de la página -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
+  <!-- Colores, tamaños y diseño: están todos en estilos.css -->
+  <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <h1>Axel Senn</h1>
-  <p>Web en construcción</p>
+
+  <!-- ===== MENÚ ===== -->
+  <header>
+    <a class="nombre" href="#inicio">Axel Senn</a>
+    <nav>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+
+  <!-- ===== INICIO ===== -->
+  <section id="inicio">
+    <div class="texto">
+      <h1>Estudiante de Ingeniería de Sonido</h1>
+      <p>Técnico en Grabación y Sonido. Diseño y mido equipos de audio, y programo en Python.</p>
+      <a class="boton" href="#proyectos">Ver proyectos</a>
+    </div>
+
+    <!-- Dibujo: respuesta de un crossover de 3 vías (cortes de ejemplo: 300 Hz y 3 kHz) -->
+    <svg viewBox="0 0 1200 520" preserveAspectRatio="none" role="img"
+         aria-label="Respuesta en frecuencia de un crossover de tres vías: graves, medios y agudos">
+      <path class="graves" d="M0,520L0,41 10,41 20,41 30,41 40,41 50,41 60,41 70,41 80,41 90,41 100,42 110,42 120,42 130,42 140,43 150,43 160,43 170,44 180,44 190,44 200,45 210,46 220,46 230,47 240,48 250,49 260,50 270,51 280,52 290,54 300,55 310,57 320,59 330,61 340,63 350,66 360,69 370,72 380,75 390,79 400,83 410,87 420,91 430,96 440,102 450,107 460,114 470,120 480,127 490,134 500,142 510,150 520,158 530,167 540,176 550,185 560,195 570,205 580,215 590,225 600,236 610,247 620,258 630,270 640,281 650,293 660,305 670,317 680,329 690,342 700,354 710,367 720,379 730,392 740,405 750,417 760,430 770,443 780,456 790,469 800,482 810,495 820,508 830,520 840,520 850,520 860,520 870,520 880,520 890,520 900,520 910,520 920,520 930,520 940,520 950,520 960,520 970,520 980,520 990,520 1000,520 1010,520 1020,520 1030,520 1040,520 1050,520 1060,520 1070,520 1080,520 1090,520 1100,520 1110,520 1120,520 1130,520 1140,520 1150,520 1160,520 1170,520 1180,520 1190,520 1200,520L1200,520Z"/>
+      <path class="medios" d="M0,520L0,520 10,520 20,520 30,520 40,520 50,520 60,520 70,520 80,520 90,520 100,520 110,520 120,509 130,496 140,483 150,470 160,457 170,444 180,431 190,418 200,406 210,393 220,380 230,368 240,355 250,343 260,331 270,318 280,306 290,294 300,283 310,271 320,260 330,248 340,237 350,227 360,216 370,206 380,196 390,186 400,177 410,168 420,159 430,151 440,143 450,136 460,128 470,122 480,115 490,109 500,104 510,99 520,94 530,90 540,85 550,82 560,79 570,76 580,73 590,71 600,69 610,67 620,65 630,64 640,63 650,63 660,62 670,62 680,62 690,63 700,63 710,64 720,65 730,67 740,68 750,70 760,73 770,75 780,78 790,82 800,85 810,89 820,94 830,98 840,103 850,109 860,115 870,121 880,128 890,135 900,142 910,150 920,159 930,167 940,176 950,186 960,195 970,205 980,215 990,226 1000,237 1010,247 1020,259 1030,270 1040,282 1050,293 1060,305 1070,317 1080,329 1090,342 1100,354 1110,367 1120,379 1130,392 1140,405 1150,417 1160,430 1170,443 1180,456 1190,469 1200,482L1200,520Z"/>
+      <path class="agudos" d="M0,520L0,520 10,520 20,520 30,520 40,520 50,520 60,520 70,520 80,520 90,520 100,520 110,520 120,520 130,520 140,520 150,520 160,520 170,520 180,520 190,520 200,520 210,520 220,520 230,520 240,520 250,520 260,520 270,520 280,520 290,520 300,520 310,520 320,520 330,520 340,520 350,520 360,520 370,520 380,520 390,520 400,520 410,520 420,520 430,520 440,520 450,520 460,520 470,520 480,520 490,520 500,520 510,520 520,509 530,496 540,483 550,470 560,457 570,444 580,431 590,418 600,406 610,393 620,380 630,368 640,355 650,343 660,330 670,318 680,306 690,294 700,282 710,271 720,259 730,248 740,237 750,226 760,216 770,206 780,196 790,186 800,177 810,167 820,159 830,150 840,142 850,135 860,127 870,121 880,114 890,108 900,102 910,97 920,92 930,87 940,83 950,79 960,75 970,72 980,69 990,66 1000,64 1010,61 1020,59 1030,57 1040,55 1050,54 1060,52 1070,51 1080,50 1090,49 1100,48 1110,47 1120,46 1130,46 1140,45 1150,45 1160,44 1170,44 1180,43 1190,43 1200,43L1200,520Z"/>
+    </svg>
+    <div class="vias" aria-hidden="true"><span>Graves</span><span>Medios</span><span>Agudos</span></div>
+  </section>
+
+  <!-- ===== PROYECTOS =====
+       Para sumar uno: copiá un bloque <article> ... </article> entero y cambiá los textos. -->
+  <section id="proyectos">
+    <h2>Proyectos</h2>
+
+    <article>
+      <h3>Mixer de 3 canales con crossover</h3>
+      <div>
+        <p>Mezclador con crossover de variable de estado, que separa la señal en bandas de frecuencia.</p>
+        <p class="falta">Falta: tu rol, el resultado, fotos y el esquema.</p>
+      </div>
+    </article>
+
+    <article>
+      <h3>Compresor óptico</h3>
+      <div>
+        <p>Compresor de audio con medición de su curva de transferencia.</p>
+        <p class="falta">Falta: los datos medidos, fotos y un audio de antes y después.</p>
+      </div>
+    </article>
+
+    <article>
+      <h3>Ruido en quirófanos</h3>
+      <div>
+        <p>Estudio de acústica y mediciones de ruido en quirófanos.</p>
+        <p class="falta">Falta: qué se puede publicar, según tu tutor.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===== SOBRE MÍ ===== -->
+  <section id="sobre-mi">
+    <h2>Sobre mí</h2>
+    <div>
+      <p class="falta">Falta: dos o tres líneas sobre vos y el trabajo que buscás.</p>
+      <h3>Formación</h3>
+      <p>Ingeniería de Sonido, en curso.<br>Técnico en Grabación y Sonido.</p>
+      <h3>Experiencia</h3>
+      <p>Cardiopack, trabajo técnico con equipos médicos.</p>
+      <p class="falta">Falta: fechas e instituciones, las saco de tu CV.</p>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ===== CONTACTO ===== -->
+  <footer id="contacto">
+    <h2>Contacto</h2>
+    <div>
+      <p><a href="https://github.com/axelsenn">github.com/axelsenn</a></p>
+      <p class="falta">Falta: el mail que quieras mostrar y el CV en PDF para descargar.</p>
+    </div>
+  </footer>
+
 </body>
 </html>
