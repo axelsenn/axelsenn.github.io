@@ -9,13 +9,14 @@ No hace falta instalar nada."""
 from html import escape
 from pathlib import Path
 import dibujos
+import re
 from zlib import crc32
 
 AQUI = Path(__file__).parent
 
 # ---------------------------------------------------------------- TUS DATOS
 NOMBRE = "Axel Senn"
-TITULO = "Estudiante de Ingeniería de Sonido"
+TITULO = "Ingeniería de Sonido"
 PRESENTACION = "Técnico electromecánico. Me interesan la electrónica de audio, la acústica, la postproducción y el desarrollo de software."
 GITHUB = "https://github.com/axelsenn"
 LINKEDIN = "https://www.linkedin.com/in/axel-senn"
@@ -199,6 +200,7 @@ def onda():
 def armar_tarjeta():
     """tarjeta.html: adelante tus datos, atrás el QR. Con tarjeta.html#qr se abre directo en el QR."""
     qr = (AQUI / "img" / "qr-tarjeta.svg").read_text(encoding="utf-8").strip()
+    qr = re.sub(r"<metadata.*?</metadata>", "", qr, flags=re.S)   # datos extra del archivo, no hacen falta en la página
     corto = lambda link: link.replace("https://", "").replace("www.", "")
     return f"""<!DOCTYPE html>
 <html lang="es" class="{PALETA}">
