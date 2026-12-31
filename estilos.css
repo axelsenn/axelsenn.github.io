@@ -50,7 +50,7 @@ header {
 }
 header a { text-decoration: none; padding: 10px 0; display: inline-block; }
 header a:hover { text-decoration: underline; text-decoration-color: var(--acento); text-decoration-thickness: 2px; }
-header nav { display: flex; gap: 22px; }
+header nav { display: flex; gap: 22px; margin-left: auto; }
 /* Lunita: vacía en modo claro, llena en modo oscuro */
 #luna {
   width: 44px; height: 44px; margin: 0 -13px; padding: 0; border: 0; background: none;
@@ -67,6 +67,8 @@ header nav { display: flex; gap: 22px; }
   padding: clamp(20px, 3vw, 40px) var(--margen) clamp(40px, 5vw, 72px);
 }
 #inicio p { font-size: 20px; max-width: 42ch; margin: 18px 0 24px; }
+#inicio .titulo { font-size: clamp(21px, 2.4vw, 27px); font-weight: 700; line-height: 1.25; color: var(--suave); margin: 8px 0 0; }
+#inicio .titulo + p { margin-top: 14px; }
 .retrato { width: 170px; height: auto; border-radius: 50%; background: var(--acero); }
 .boton {
   display: inline-block; padding: 12px 22px; font-weight: 700; text-decoration: none;

@@ -83,6 +83,8 @@ def version(archivo):
 
 
 def pagina(titulo, cuerpo, base=""):
+    # En el inicio el nombre ya está en grande, así que en el menú va solo en las páginas de proyectos
+    nombre = f'    <a class="nombre" href="{base}index.html">{NOMBRE}</a>\n' if base else ""
     return f"""<!DOCTYPE html>
 <html lang="es" class="{PALETA}">
 <head>
@@ -96,8 +98,7 @@ def pagina(titulo, cuerpo, base=""):
 </head>
 <body>
   <header>
-    <a class="nombre" href="{base}index.html">{NOMBRE}</a>
-    <nav>
+{nombre}    <nav>
       <a href="{base}index.html#proyectos">Proyectos</a>
       <a href="{base}index.html#sobre-mi">Sobre mí</a>
       <a href="#contacto">Contacto</a>
@@ -133,7 +134,8 @@ def armar_inicio():
     return pagina(f"{NOMBRE} | Portfolio de sonido", f"""    <section id="inicio">
       <img class="retrato" src="img/axel.webp" alt="Foto de {NOMBRE}" width="640" height="640">
       <div>
-        <h1>{TITULO}</h1>
+        <h1>{NOMBRE}</h1>
+        <p class="titulo">{TITULO}</p>
         <p>{PRESENTACION}</p>
         <a class="boton" href="#proyectos">Ver proyectos</a>
       </div>

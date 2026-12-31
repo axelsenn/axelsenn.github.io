@@ -1,23 +1,27 @@
 // Fondo de puntos que se comporta como el aire con el sonido:
-//  - alrededor del mouse se ve una zona de puntos, que lo acompaña
-//  - al moverlo salen ondas suaves, que perturban esos puntos y siguen de largo
-//  - al hacer clic, o al tocar la pantalla en el celular, sale una onda más fuerte,
-//    que rebota en los bordes de la pantalla
+//  - alrededor del mouse se ve una zona de puntos, que lo acompaña:
+//    el mouse ocupa un lugar y corre los puntos que tiene al lado, y si se mueve rápido genera ondas
+//  - al hacer clic, o al tocar la pantalla en el celular, sale una onda que rebota en los bordes
+//  - al deslizar el dedo para bajar la página, sale una ondita suave donde se apoyó
 //  - las ondas se suman: donde coinciden se refuerzan, y donde se oponen se cancelan
 {
   // ---- Valores para jugar ----
   const SEPARACION = 20;    // distancia entre puntos, en píxeles
   const RADIO = 1.2;        // tamaño de cada punto
-  const ZONA = 150;         // tamaño de la zona visible alrededor del mouse, en píxeles
+  const ZONA = 115;         // tamaño de la zona visible alrededor del mouse, en píxeles
   const VER_ZONA = 0.42;    // qué tan visibles son los puntos de la zona (0 a 1)
+  const APARTAR = 8;        // cuánto corre el mouse a los puntos que tiene al lado, en píxeles
+  const HUECO = 48;         // hasta qué distancia del mouse se nota ese corrimiento, en píxeles
+  const RAPIDO = 1500;      // desde qué velocidad del mouse salen ondas, en píxeles por segundo
+  const PAUSA = 260;        // tiempo mínimo entre esas ondas, en milisegundos
   const VER_ONDA = 0.6;     // qué tan visibles son los puntos de la onda (0 a 1)
   const EMPUJE = 9;         // cuánto se mueven los puntos, en píxeles
   const VELOCIDAD = 340;    // velocidad de la onda, en píxeles por segundo
   const LARGO = 150;        // longitud de onda, en píxeles
   const ANCHO = 55;         // cuánto ocupa el tren de ondas (si es muy largo, los clics seguidos se cancelan)
-  const CADA = 200;         // cuánto hay que mover el mouse para emitir otra onda
-  const ONDA_MOVER = { fuerza: 0.45, dura: 2.6, rebota: false };  // dura: en segundos
-  const ONDA_CLIC = { fuerza: 1, dura: 5, rebota: true };
+  const ONDA_RAPIDO = { fuerza: 0.5, dura: 3.5, rebota: false };    // dura: en segundos
+  const ONDA_DESLIZAR = { fuerza: 0.5, dura: 2.2, rebota: false };
+  const ONDA_CLIC = { fuerza: 1.4, dura: 5.5, rebota: true };
   const REBOTE = 0.8;       // cuánta energía queda después de cada rebote (0 a 1)
   const MAX_ONDAS = 40;     // tope de seguridad, muy por encima del uso normal
 
@@ -28,7 +32,7 @@
   const ctx = lienzo.getContext("2d");
   const quieto = matchMedia("(prefers-reduced-motion: reduce)");
 
-  let ancho, alto, ondas = [], ultima = null, toque = null, animando = false, antes = 0;
+  let ancho, alto, ondas = [], toque = null, animando = false, antes = 0;
   const mouse = { x: 0, y: 0, adentro: false };    // dónde está el mouse
   const zona = { x: 0, y: 0, luz: 0 };             // la zona lo sigue con un poco de retraso
 
@@ -51,15 +55,19 @@
     return lista;
   }
 
+  let recorrido = 0, velocidad = 0, ultimaOnda = 0;   // para saber qué tan rápido va el mouse
+
   function dibujar(ahora) {
     ondas = ondas.filter((o) => ahora - o.t < o.dura * 1000);
     ctx.clearRect(0, 0, ancho, alto);
     if (!ondas.length && zona.luz < 0.01) return;
+    const empujon = APARTAR * zona.luz * (1 + 1.2 * Math.min(1, velocidad / RAPIDO));  // más rápido, empuja más
     const lista = fuentes(ahora), k = 2 * Math.PI / LARGO;
     for (let y = SEPARACION / 2; y < alto; y += SEPARACION) {
       for (let x = SEPARACION / 2; x < ancho; x += SEPARACION) {
         const z = Math.hypot(x - zona.x, y - zona.y) / ZONA;
-        let ver = z < 1.6 ? Math.exp(-z * z * 2) * zona.luz * VER_ZONA : 0;
+        const cerca = z < 1.6 ? Math.exp(-z * z * 2) * zona.luz : 0;     // 1 = al lado del mouse
+        let ver = cerca * VER_ZONA;
         let dx = 0, dy = 0, suma = 0;
         for (const f of lista) {
           const rx = x - f.x, ry = y - f.y, r2 = rx * rx + ry * ry;
@@ -69,12 +77,17 @@
           suma += u;                                         // con signo: acá se produce la interferencia
           dx += (rx / r) * u; dy += (ry / r) * u;
         }
-        const nivel = Math.min(1.4, Math.abs(suma));
+        const lejos = Math.hypot(x - mouse.x, y - mouse.y) || 1;
+        const aparta = lejos < HUECO * 3 ? empujon * Math.exp(-((lejos / HUECO) ** 2)) : 0;
+        const nivel = Math.min(1.8, Math.abs(suma));
         ver = Math.max(ver, nivel * VER_ONDA);
         if (ver < 0.015) continue;
-        ctx.globalAlpha = Math.min(0.75, ver);
+        ctx.globalAlpha = Math.min(0.85, ver);
         ctx.beginPath();
-        ctx.arc(x + dx * EMPUJE, y + dy * EMPUJE, RADIO * (1 + nivel * 0.35), 0, 7);
+        ctx.arc(
+          x + dx * EMPUJE + (x - mouse.x) / lejos * aparta,
+          y + dy * EMPUJE + (y - mouse.y) / lejos * aparta,
+          RADIO * (1 + nivel * 0.35), 0, 7);
         ctx.fill();
       }
     }
@@ -82,14 +95,24 @@
 
   // Solo se redibuja mientras algo se mueve: con el mouse quieto, no gasta nada
   function cuadro(ahora) {
-    const paso = 1 - Math.exp(-Math.min(50, Math.max(0, ahora - antes)) / 90);
+    const ms = Math.max(0, ahora - antes);                   // tiempo desde el cuadro anterior
+    const paso = 1 - Math.exp(-Math.min(50, ms) / 40);
     antes = ahora;
     zona.x += (mouse.x - zona.x) * paso;
     zona.y += (mouse.y - zona.y) * paso;
     zona.luz += ((mouse.adentro ? 1 : 0) - zona.luz) * paso;
+    if (ms > 0) {
+      velocidad += (recorrido / ms * 1000 - velocidad) * (1 - Math.exp(-ms / 110));   // suavizada
+      recorrido = 0;
+    }
+    if (velocidad > RAPIDO && ahora - ultimaOnda > PAUSA) {
+      ultimaOnda = ahora;
+      ondas.push({ x: mouse.x, y: mouse.y, t: ahora, ...ONDA_RAPIDO });
+    }
     dibujar(ahora);
     const llego = Math.hypot(mouse.x - zona.x, mouse.y - zona.y) < 0.3
-      && Math.abs((mouse.adentro ? 1 : 0) - zona.luz) < 0.01;
+      && Math.abs((mouse.adentro ? 1 : 0) - zona.luz) < 0.01
+      && velocidad < 5;
     animando = ondas.length > 0 || !llego;
     if (animando) requestAnimationFrame(cuadro);
   }
@@ -120,23 +143,28 @@
   addEventListener("pointermove", (e) => {
     if (e.pointerType === "touch" || quieto.matches) return;
     if (!mouse.adentro) { zona.x = e.clientX; zona.y = e.clientY; }   // al entrar, aparece ahí mismo
+    else recorrido += Math.hypot(e.clientX - mouse.x, e.clientY - mouse.y);
     mouse.x = e.clientX; mouse.y = e.clientY; mouse.adentro = true;
     animar();
-    if (ultima && Math.hypot(e.clientX - ultima.x, e.clientY - ultima.y) < CADA) return;
-    if (ultima) emitir(e.clientX, e.clientY, ONDA_MOVER);
-    ultima = { x: e.clientX, y: e.clientY };
   });
-  document.documentElement.addEventListener("pointerleave", () => { mouse.adentro = false; ultima = null; animar(); });
+  document.documentElement.addEventListener("pointerleave", () => { mouse.adentro = false; animar(); });
 
-  // Clic o toque. Si el dedo se desliza para bajar la página, no cuenta
-  addEventListener("pointerdown", (e) => { toque = { x: e.clientX, y: e.clientY }; });
-  addEventListener("pointercancel", () => { toque = null; });
-  addEventListener("pointerup", (e) => {
-    if (toque && !quieto.matches && Math.hypot(e.clientX - toque.x, e.clientY - toque.y) < 12) {
-      emitir(e.clientX, e.clientY, ONDA_CLIC);
+  // Clic o toque: onda fuerte. Deslizar el dedo: ondita suave
+  function soltar(x, y, deslizo) {
+    if (toque && !quieto.matches) {
+      if (!deslizo) emitir(x, y, ONDA_CLIC);
+      else if (toque.dedo) emitir(toque.x, toque.y, ONDA_DESLIZAR);
     }
     toque = null;
+  }
+  addEventListener("pointerdown", (e) => {
+    toque = { x: e.clientX, y: e.clientY, dedo: e.pointerType === "touch" };
   });
+  addEventListener("pointerup", (e) => {
+    soltar(e.clientX, e.clientY, toque && Math.hypot(e.clientX - toque.x, e.clientY - toque.y) >= 12);
+  });
+  // El navegador avisa con "pointercancel" cuando el toque pasa a ser un deslizamiento
+  addEventListener("pointercancel", () => soltar(0, 0, true));
 
   addEventListener("resize", preparar);
   new MutationObserver(preparar).observe(document.documentElement, { attributeFilter: ["class"] }); // cambio de tema
