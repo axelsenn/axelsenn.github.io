@@ -68,8 +68,8 @@ PROYECTOS = [
      "Diseño de un estudio para postproducción de sonido.", dibujos.postpro),
     ("laboratorio", "Trabajos de laboratorio", "electronica",
      "Fuente doble, preamplificadores y otros circuitos.", dibujos.labo),
-    ("isopods", "ISOPODS", "diseno",
-     "Diseño de producto y plan de emprendimiento.", dibujos.isopods),
+    ("isopods", "ISOPODS", "diseno acustica",
+     "Protección auditiva de atenuación variable para música en vivo.", dibujos.isopods),
 ]
 
 
