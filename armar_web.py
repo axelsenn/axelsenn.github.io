@@ -20,6 +20,7 @@ PRESENTACION = "Técnico electromecánico. Me interesan la electrónica de audio
 GITHUB = "https://github.com/axelsenn"
 MAIL = "axelsenn1@gmail.com"
 CV = "cv-axel-senn.pdf"
+CV_INGLES = "cv-axel-senn-english.pdf"
 
 SOBRE_MI = ("Busco sumar experiencia en edición, grabación, sonido en vivo, electrónica de audio, "
             "desarrollo de software y acústica de recintos. Siempre dispuesto a aprender cosas nuevas.")
@@ -113,7 +114,6 @@ def pagina(titulo, cuerpo, base=""):
     <div>
       <p><a href="mailto:{MAIL}">{MAIL}</a></p>
       <p><a href="{GITHUB}">{GITHUB.replace("https://", "")}</a></p>
-      <p><a href="{base}{CV}">Descargar CV en PDF</a></p>
     </div>
   </footer>
 </body>
@@ -150,7 +150,10 @@ def armar_inicio():
       <h2>Sobre mí</h2>
       <div>
         <p class="resumen">{SOBRE_MI}</p>
-        <a class="boton" href="{CV}">Ver mi CV</a>
+        <div class="botones">
+          <a class="boton" href="{CV}">Ver mi CV</a>
+          <a class="boton borde" href="{CV_INGLES}" hreflang="en" lang="en">CV in English</a>
+        </div>
       </div>
     </section>""")
 

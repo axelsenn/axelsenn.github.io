@@ -18,8 +18,8 @@
 }
 .gris {
   color-scheme: light;
-  --fondo: #e4e7ea;  --texto: #1b2027;  --suave: #1d4d5a;
-  --panel: #d2d7dc;  --pie: #17323b;    --aviso: #f4f6f8;
+  --fondo: #e6e6e6;  --texto: #1b2027;  --suave: #1d4d5a;
+  --panel: #d5d6d7;  --pie: #17323b;    --aviso: #f3f1ed;
 }
 
 /* ===== GENERAL ===== */
@@ -71,6 +71,9 @@ header nav { display: flex; gap: 22px; }
   background: var(--acento); color: #ffffff;
 }
 .boton:hover { background: #a33f28; }
+.botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.boton.borde { background: none; color: var(--texto); padding: 10px 20px; border: 2px solid var(--texto); }
+.boton.borde:hover { background: var(--texto); color: var(--fondo); }
 
 /* ===== GRILLA DE PROYECTOS ===== */
 #proyectos { padding: 24px var(--margen) clamp(48px, 7vw, 96px); }
