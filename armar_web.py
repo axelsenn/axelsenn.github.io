@@ -16,9 +16,13 @@ AQUI = Path(__file__).parent
 # ---------------------------------------------------------------- TUS DATOS
 NOMBRE = "Axel Senn"
 TITULO = "Estudiante de Ingeniería de Sonido"
-PRESENTACION = "Técnico en Grabación y Sonido. Trabajo en acústica, electrónica de audio, postproducción y software en Python."
+PRESENTACION = "Técnico electromecánico. Me interesan la electrónica de audio, la acústica, la postproducción y el desarrollo de software."
 GITHUB = "https://github.com/axelsenn"
+MAIL = "axelsenn1@gmail.com"
+CV = "cv-axel-senn.pdf"
 
+SOBRE_MI = ("Busco sumar experiencia en edición, grabación, sonido en vivo, electrónica de audio, "
+            "desarrollo de software y acústica de recintos. Siempre dispuesto a aprender cosas nuevas.")
 PALETA = "gris"   # tema inicial: "gris" u "oscuro" (el visitante lo cambia con la lunita)
 
 TEMAS = {"acustica": "Acústica", "electronica": "Electrónica", "audio": "Audio para cine y juegos",
@@ -107,8 +111,9 @@ def pagina(titulo, cuerpo, base=""):
   <footer id="contacto">
     <h2>Contacto</h2>
     <div>
+      <p><a href="mailto:{MAIL}">{MAIL}</a></p>
       <p><a href="{GITHUB}">{GITHUB.replace("https://", "")}</a></p>
-      <p class="falta">Falta: mail para mostrar y CV en PDF.</p>
+      <p><a href="{base}{CV}">Descargar CV en PDF</a></p>
     </div>
   </footer>
 </body>
@@ -125,12 +130,12 @@ def armar_inicio():
         <p>{escape(res)}</p>
       </a>""" for arch, tit, temas, res, dib in PROYECTOS)
     return pagina(f"{NOMBRE} | Portfolio de sonido", f"""    <section id="inicio">
+      <img class="retrato" src="img/axel.webp" alt="Foto de {NOMBRE}" width="640" height="640">
       <div>
         <h1>{TITULO}</h1>
         <p>{PRESENTACION}</p>
         <a class="boton" href="#proyectos">Ver proyectos</a>
       </div>
-      <img class="retrato" src="img/axel.webp" alt="Foto de {NOMBRE}" width="640" height="640">
     </section>
 
     <section id="proyectos">
@@ -144,12 +149,8 @@ def armar_inicio():
     <section id="sobre-mi">
       <h2>Sobre mí</h2>
       <div>
-        <p class="falta">Falta: dos o tres líneas sobre vos y el trabajo que buscás.</p>
-        <h3>Formación</h3>
-        <p>Ingeniería de Sonido, en curso.<br>Técnico en Grabación y Sonido.</p>
-        <h3>Experiencia</h3>
-        <p>Cardiopack, trabajo técnico con equipos médicos.</p>
-        <p class="falta">Falta: fechas e instituciones, salen del CV.</p>
+        <p class="resumen">{SOBRE_MI}</p>
+        <a class="boton" href="{CV}">Ver mi CV</a>
       </div>
     </section>""")
 
