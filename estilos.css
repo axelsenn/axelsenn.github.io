@@ -13,13 +13,13 @@
 .oscuro {
   color-scheme: dark;
   --fondo: #2a3338;  --texto: #eef1f4;  --suave: #b3cbd1;
-  --panel: #354046;  --pie: #1f272b;    --aviso: #48565d;
+  --puntos: #b3cbd140;  --panel: #354046;  --pie: #1f272b;    --aviso: #48565d;
   --tinta: #171b20;  --azul: #245d6c;   /* los dibujos, para que se despeguen del fondo */
 }
 .gris {
   color-scheme: light;
   --fondo: #e8e6e3;  --texto: #1b2027;  --suave: #1d4d5a;
-  --panel: #d8d6d2;  --pie: #17323b;    --aviso: #f3f1ed;
+  --puntos: #1d4d5a38;  --panel: #d8d6d2;  --pie: #17323b;    --aviso: #f3f1ed;
 }
 
 /* ===== GENERAL ===== */
@@ -29,6 +29,8 @@ body {
   margin: 0; background: var(--fondo); color: var(--texto);
   font: 17px/1.55 "Familjen Grotesk", Arial, sans-serif;
 }
+/* Trama de puntos del fondo (se mueve con fondo.js) */
+#fondo { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; color: var(--puntos); }
 h1, h2, h3 { line-height: 1.08; margin: 0; text-wrap: balance; }
 h1 { font-size: clamp(36px, 5.2vw, 64px); }
 h2 { font-size: clamp(30px, 4vw, 44px); }

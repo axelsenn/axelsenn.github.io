@@ -116,6 +116,7 @@ def pagina(titulo, cuerpo, base=""):
       <p><a href="{GITHUB}">{GITHUB.replace("https://", "")}</a></p>
     </div>
   </footer>
+  <script src="{base}{version("fondo.js")}"></script>
 </body>
 </html>
 """
