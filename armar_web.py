@@ -9,6 +9,7 @@ No hace falta instalar nada."""
 from html import escape
 from pathlib import Path
 import dibujos
+from zlib import crc32
 
 AQUI = Path(__file__).parent
 
@@ -71,6 +72,11 @@ def imagen(archivo, titulo, dibujo, base=""):
     return f'<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{dibujo()}</svg>'
 
 
+def version(archivo):
+    """Agrega un número que cambia con el archivo, para que el navegador no use una copia vieja."""
+    return f"{archivo}?v={crc32((AQUI / archivo).read_bytes().replace(bytes([13]), b''))}"
+
+
 def pagina(titulo, cuerpo, base=""):
     return f"""<!DOCTYPE html>
 <html lang="es" class="{PALETA}">
@@ -80,8 +86,8 @@ def pagina(titulo, cuerpo, base=""):
   <title>{escape(titulo)}</title>
   <meta name="description" content="Portfolio de {NOMBRE}, {TITULO.lower()}.">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="{base}estilos.css">
-  <script src="{base}tema.js"></script>
+  <link rel="stylesheet" href="{base}{version("estilos.css")}">
+  <script src="{base}{version("tema.js")}"></script>
 </head>
 <body>
   <header>
