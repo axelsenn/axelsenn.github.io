@@ -18,9 +18,13 @@ NOMBRE = "Axel Senn"
 TITULO = "Estudiante de Ingeniería de Sonido"
 PRESENTACION = "Técnico electromecánico. Me interesan la electrónica de audio, la acústica, la postproducción y el desarrollo de software."
 GITHUB = "https://github.com/axelsenn"
+LINKEDIN = "https://www.linkedin.com/in/axel-senn"
+WEB = "https://axelsenn.github.io"
+UNIVERSIDAD = "UNTREF"
 MAIL = "axelsenn1@gmail.com"
 CV = "cv-axel-senn.pdf"
 CV_INGLES = "cv-axel-senn-english.pdf"
+CONTACTO = "axel-senn.vcf"   # contacto para agendar, lo arma este programa
 
 SOBRE_MI = ("Busco sumar experiencia en edición, grabación, sonido en vivo, electrónica de audio, "
             "desarrollo de software y acústica de recintos. Siempre dispuesto a aprender cosas nuevas.")
@@ -115,6 +119,7 @@ def pagina(titulo, cuerpo, base=""):
     <div>
       <p><a href="mailto:{MAIL}">{MAIL}</a></p>
       <p><a href="{GITHUB}">{GITHUB.replace("https://", "")}</a></p>
+      <p><a href="{base}tarjeta.html">Tarjeta digital</a></p>
     </div>
   </footer>
   <script src="{base}{version("fondo.js")}"></script>
@@ -154,8 +159,8 @@ def armar_inicio():
       <div>
         <p class="resumen">{SOBRE_MI}</p>
         <div class="botones">
-          <a class="boton" href="{CV}">Ver mi CV</a>
-          <a class="boton borde" href="{CV_INGLES}" hreflang="en" lang="en">CV in English</a>
+          <a class="boton" href="{CV}">CV español</a>
+          <a class="boton borde" href="{CV_INGLES}" hreflang="en" lang="en">CV English</a>
         </div>
       </div>
     </section>""")
@@ -182,8 +187,74 @@ def armar_proyecto(i):
     </nav>""", "../")
 
 
+# ---------------------------------------------------------------- TARJETA DIGITAL
+def onda():
+    """Las barritas de la tarjeta: la altura de cada una, de una punta a la otra."""
+    mitad = [4, 8, 6, 12, 18, 10, 22, 30, 16, 26, 38, 24, 44, 34, 52]
+    alturas = mitad + [60] + mitad[::-1]
+    barras = "".join(f'<rect x="{i * 6}" y="{(60 - a) / 2:g}" width="3" height="{a}" rx="1.5"/>' for i, a in enumerate(alturas))
+    return f'<svg class="onda" viewBox="0 0 183 60" aria-hidden="true">{barras}</svg>'
+
+
+def armar_tarjeta():
+    """tarjeta.html: adelante tus datos, atrás el QR. Con tarjeta.html#qr se abre directo en el QR."""
+    qr = (AQUI / "img" / "qr-tarjeta.svg").read_text(encoding="utf-8").strip()
+    corto = lambda link: link.replace("https://", "").replace("www.", "")
+    return f"""<!DOCTYPE html>
+<html lang="es" class="{PALETA}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{NOMBRE} | Tarjeta</title>
+  <meta name="description" content="Tarjeta de {NOMBRE}, {TITULO.lower()}.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="{version("estilos.css")}">
+</head>
+<body class="pagina-tarjeta">
+  <main>
+    <div class="tarjeta">
+      <div class="cara frente">
+        <p class="uni">{UNIVERSIDAD}</p>
+        {onda()}
+        <div>
+          <h1>{NOMBRE}</h1>
+          <p class="titulo">{TITULO}</p>
+        </div>
+        <div class="datos">
+          <a href="mailto:{MAIL}">{MAIL}</a>
+          <a href="{LINKEDIN}">{corto(LINKEDIN)}</a>
+        </div>
+      </div>
+      <div class="cara dorso" inert>
+        <div class="qr" role="img" aria-label="Código QR que abre esta tarjeta">{qr}</div>
+        <p><b>{NOMBRE}</b><br>{corto(WEB)}</p>
+      </div>
+    </div>
+    <div class="acciones">
+      <a class="boton" id="guardar" href="{CONTACTO}">Guardar contacto</a>
+      <a class="boton borde" href="index.html">Ver portfolio</a>
+      <button id="girar" type="button">Mostrar QR</button>
+    </div>
+  </main>
+  <script src="{version("tarjeta.js")}"></script>
+  <script src="{version("fondo.js")}"></script>
+</body>
+</html>
+"""
+
+
+def armar_contacto():
+    """El archivo que el celular abre para agendarte. Sin teléfono, porque es público."""
+    nombre, apellido = NOMBRE.split(" ", 1)
+    return "\r\n".join(["BEGIN:VCARD", "VERSION:3.0", f"N:{apellido};{nombre};;;", f"FN:{NOMBRE}",
+                        f"TITLE:{TITULO}", f"ORG:{UNIVERSIDAD}", f"EMAIL;TYPE=INTERNET:{MAIL}",
+                        f"URL:{WEB}", f"URL:{LINKEDIN}", "END:VCARD", ""])
+
+
+(AQUI / "tarjeta.html").write_text(armar_tarjeta(), encoding="utf-8")
+(AQUI / CONTACTO).write_bytes(armar_contacto().encode("utf-8"))
 (AQUI / "proyectos").mkdir(exist_ok=True)
 (AQUI / "index.html").write_text(armar_inicio(), encoding="utf-8")
 for i, p in enumerate(PROYECTOS):
     (AQUI / "proyectos" / f"{p[0]}.html").write_text(armar_proyecto(i), encoding="utf-8")
-print(f"Listo: index.html y {len(PROYECTOS)} páginas de proyectos")
+print(f"Listo: index.html, tarjeta.html y {len(PROYECTOS)} páginas de proyectos")

@@ -129,9 +129,35 @@ footer { background: var(--pie); color: #eceff2; }
 footer .falta { background: #2c333c; color: #eceff2; }
 footer a { font-size: 22px; }
 
+/* ===== TARJETA DIGITAL (tarjeta.html) ===== */
+.pagina-tarjeta main { min-height: 100vh; min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 24px; padding: 20px 16px; }
+.tarjeta { width: min(86vw, 330px); height: 440px; perspective: 1200px; position: relative; }
+.cara {
+  position: absolute; inset: 0; padding: 26px; display: flex; flex-direction: column; justify-content: space-between;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .6s;
+  box-shadow: 0 10px 30px rgb(27 32 39 / .18);
+}
+.frente { background: #f6f4f1; color: #1b2027; }
+.dorso  { background: #17323b; color: #eceff2; transform: rotateY(180deg); align-items: center; text-align: center; }
+.girada .frente { transform: rotateY(-180deg); }
+.girada .dorso  { transform: rotateY(0); }
+.cara p { margin: 0; }
+.uni { text-align: right; font-size: 14px; font-weight: 700; letter-spacing: .14em; }
+.onda { width: 100%; fill: var(--acento); }
+.cara h1 { font-size: 42px; }
+.cara .titulo { margin-top: 6px; font-weight: 500; line-height: 1.3; }
+.datos { border-top: 1px solid #1b2027; padding-top: 8px; display: grid; }
+.datos a { padding: 5px 0; font-size: 16px; text-decoration: none; }
+.datos a:hover { text-decoration: underline; }
+.qr { width: 100%; background: #ffffff; padding: 24px; }   /* el borde blanco hace falta para que se lea */
+.qr svg { width: 100%; }
+.acciones { width: min(86vw, 330px); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: center; }
+.acciones .boton { padding-inline: 6px; }
+#girar { grid-column: 1 / -1; padding: 12px; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
 /* ===== CELULAR ===== */
 @media (max-width: 640px) {
   #inicio, .ficha, #sobre-mi, footer { grid-template-columns: 1fr; }
   .retrato { width: 120px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cuadro p { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cuadro p, .cara { transition: none; } }
