@@ -1,0 +1,176 @@
+"""Arma toda la web a partir de la lista PROYECTOS.
+
+Cómo se usa:
+  1. Cambiá los textos de acá abajo.
+  2. Ejecutá:  python armar_web.py
+  3. Subí a GitHub los archivos que cambiaron.
+
+No hace falta instalar nada."""
+from html import escape
+from pathlib import Path
+import dibujos
+
+AQUI = Path(__file__).parent
+
+# ---------------------------------------------------------------- TUS DATOS
+NOMBRE = "Axel Senn"
+TITULO = "Estudiante de Ingeniería de Sonido"
+PRESENTACION = "Técnico en Grabación y Sonido. Trabajo en acústica, electrónica de audio, postproducción y software en Python."
+GITHUB = "https://github.com/axelsenn"
+
+PALETA = "gris"   # tema inicial: "gris" u "oscuro" (el visitante lo cambia con la lunita)
+
+TEMAS = {"acustica": "Acústica", "electronica": "Electrónica", "audio": "Audio para cine y juegos",
+         "codigo": "Código", "diseno": "Diseño"}
+
+# ---------------------------------------------------------------- PROYECTOS
+# Cada línea es: (archivo, título, temas, resumen corto, dibujo provisorio)
+# El orden de la lista es el orden en la página.
+# Foto: guardala como img/<archivo>.jpg y reemplaza sola al dibujo.
+# Contenido: escribilo en contenido/<archivo>.html y aparece en la página del proyecto.
+PROYECTOS = [
+    ("parametros-acusticos", "Software de parámetros acústicos", "acustica codigo",
+     "Programa para medir los parámetros acústicos de una sala.", dibujos.parametros),
+    ("juego-taxi", "Sonido para un juego de taxi", "audio",
+     "Diseño sonoro para un juego estilo Taxi Driver.", dibujos.taxi),
+    ("mixer", "Mixer de 3 canales", "electronica",
+     "Mezclador con crossover de variable de estado.", dibujos.mixer),
+    ("antivibratorios", "Medición de antivibratorios", "acustica codigo",
+     "Transmisibilidad medida con Arduino y un acelerómetro MEMS.", dibujos.antivibratorio),
+    ("corto-foley", "Foley y mezcla de un corto", "audio",
+     "Postproducción de sonido para un corto de cine.", dibujos.foley),
+    ("compresor-optico", "Compresor óptico", "electronica",
+     "Compresor de audio con su curva de transferencia medida.", dibujos.compresor),
+    ("silenciador", "Diseño de un silenciador", "acustica diseno",
+     "Del espectro del ruido al diseño del silenciador.", dibujos.silenciador),
+    ("estudio-mastering", "Estudio de mastering", "diseno acustica",
+     "Dibujo técnico de un estudio de mastering.", dibujos.mastering),
+    ("efecto-gibbs", "Efecto de Gibbs", "codigo",
+     "Por qué una onda cuadrada hecha con senos siempre se pasa en los bordes.", dibujos.gibbs),
+    ("pre-valvular", "Preamplificador phono valvular", "electronica",
+     "Preamplificador a válvulas para bandeja giradiscos.", dibujos.valvula),
+    ("acustica-salas", "Concert hall y galpón", "acustica diseno",
+     "Trabajos de acústica: sala de conciertos, software y diseño de un galpón. Incluye paper.", dibujos.concert),
+    ("medicion-parlante", "Medición de un parlante", "electronica acustica",
+     "Trabajo práctico de electroacústica.", dibujos.parlante),
+    ("estudio-postproduccion", "Estudio de postproducción", "diseno acustica",
+     "Diseño de un estudio para postproducción de sonido.", dibujos.postpro),
+    ("laboratorio", "Trabajos de laboratorio", "electronica",
+     "Fuente doble, preamplificadores y otros circuitos.", dibujos.labo),
+    ("isopods", "ISOPODS", "diseno",
+     "Diseño de producto y plan de emprendimiento.", dibujos.isopods),
+]
+
+
+# ================================================================ DE ACÁ PARA ABAJO SE ARMA EL HTML
+def imagen(archivo, titulo, dibujo, base=""):
+    """Usa la foto si existe; si no, el dibujo provisorio."""
+    for ext in ("jpg", "jpeg", "png", "webp"):
+        if (AQUI / "img" / f"{archivo}.{ext}").exists():
+            return f'<img src="{base}img/{archivo}.{ext}" alt="{escape(titulo)}" loading="lazy">'
+    return f'<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{dibujo()}</svg>'
+
+
+def pagina(titulo, cuerpo, base=""):
+    return f"""<!DOCTYPE html>
+<html lang="es" class="{PALETA}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{escape(titulo)}</title>
+  <meta name="description" content="Portfolio de {NOMBRE}, {TITULO.lower()}.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="{base}estilos.css">
+  <script src="{base}tema.js"></script>
+</head>
+<body>
+  <header>
+    <a class="nombre" href="{base}index.html">{NOMBRE}</a>
+    <nav>
+      <a href="{base}index.html#proyectos">Proyectos</a>
+      <a href="{base}index.html#sobre-mi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+      <button id="luna" type="button" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+    </nav>
+  </header>
+  <main>
+{cuerpo}
+  </main>
+  <footer id="contacto">
+    <h2>Contacto</h2>
+    <div>
+      <p><a href="{GITHUB}">{GITHUB.replace("https://", "")}</a></p>
+      <p class="falta">Falta: mail para mostrar y CV en PDF.</p>
+    </div>
+  </footer>
+</body>
+</html>
+"""
+
+
+def armar_inicio():
+    filtros = '<label><input type="radio" name="tema" id="t-todos" checked>Todos</label>' + "".join(
+        f'<label><input type="radio" name="tema" id="t-{k}">{v}</label>' for k, v in TEMAS.items())
+    cuadros = "\n".join(f"""      <a class="cuadro {temas}" href="proyectos/{arch}.html">
+        <div class="foto">{imagen(arch, tit, dib)}</div>
+        <h3>{escape(tit)}</h3>
+        <p>{escape(res)}</p>
+      </a>""" for arch, tit, temas, res, dib in PROYECTOS)
+    return pagina(f"{NOMBRE} | Portfolio de sonido", f"""    <section id="inicio">
+      <div>
+        <h1>{TITULO}</h1>
+        <p>{PRESENTACION}</p>
+        <a class="boton" href="#proyectos">Ver proyectos</a>
+      </div>
+      <img class="retrato" src="img/axel.webp" alt="Foto de {NOMBRE}" width="640" height="640">
+    </section>
+
+    <section id="proyectos">
+      <h2>Proyectos</h2>
+      <fieldset class="filtros"><legend>Filtrar por tema</legend>{filtros}</fieldset>
+      <div class="grilla">
+{cuadros}
+      </div>
+    </section>
+
+    <section id="sobre-mi">
+      <h2>Sobre mí</h2>
+      <div>
+        <p class="falta">Falta: dos o tres líneas sobre vos y el trabajo que buscás.</p>
+        <h3>Formación</h3>
+        <p>Ingeniería de Sonido, en curso.<br>Técnico en Grabación y Sonido.</p>
+        <h3>Experiencia</h3>
+        <p>Cardiopack, trabajo técnico con equipos médicos.</p>
+        <p class="falta">Falta: fechas e instituciones, salen del CV.</p>
+      </div>
+    </section>""")
+
+
+def armar_proyecto(i):
+    arch, tit, temas, res, dib = PROYECTOS[i]
+    sig = PROYECTOS[(i + 1) % len(PROYECTOS)]
+    propio = AQUI / "contenido" / f"{arch}.html"
+    contenido = propio.read_text(encoding="utf-8") if propio.exists() else (
+        '<p class="falta">Falta: qué problema resolvía, qué hiciste, resultado, y fotos, audio, código o PDF.</p>')
+    return pagina(f"{tit} | {NOMBRE}", f"""    <article class="ficha">
+      <div class="foto">{imagen(arch, tit, dib, "../")}</div>
+      <div>
+        <h1>{escape(tit)}</h1>
+        <p class="temas">{", ".join(TEMAS[t] for t in temas.split())}</p>
+        <p class="resumen">{escape(res)}</p>
+        {contenido}
+      </div>
+    </article>
+    <nav class="seguir">
+      <a href="../index.html#proyectos">Todos los proyectos</a>
+      <a href="{sig[0]}.html">Siguiente: {escape(sig[1])}</a>
+    </nav>""", "../")
+
+
+(AQUI / "proyectos").mkdir(exist_ok=True)
+(AQUI / "index.html").write_text(armar_inicio(), encoding="utf-8")
+for i, p in enumerate(PROYECTOS):
+    (AQUI / "proyectos" / f"{p[0]}.html").write_text(armar_proyecto(i), encoding="utf-8")
+print(f"Listo: index.html y {len(PROYECTOS)} páginas de proyectos")

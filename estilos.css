@@ -1,71 +1,131 @@
-/* ===== COLORES: cambiá estos valores y cambia toda la página ===== */
+/* ===== COLORES =====
+   Hay dos paletas. Se elige con PALETA en armar_web.py */
 :root {
-  --fondo:  #ffffff;
-  --texto:  #10242b;
-  --graves: #0f4c5c;   /* petróleo */
-  --medios: #ff5a3c;   /* coral */
-  --agudos: #ffc53d;   /* amarillo */
+  /* Colores de los dibujos y de la foto */
+  --azul:   #27466b;
+  --acero:  #7d95b0;
+  --claro:  #c5ccd5;
+  --tinta:  #252b34;
+  --blanco: #f4f6f8;
+  --margen: max(5vw, 16px);
+}
+.oscuro {
+  color-scheme: dark;
+  --fondo: #13161a;  --texto: #eceff2;  --suave: #a9b8ca;
+  --panel: #1d2228;  --pie: #0c0e11;    --aviso: #2c333c;
+  --boton: #eceff2;  --boton-texto: #13161a;
+}
+.gris {
+  color-scheme: light;
+  --fondo: #e4e7ea;  --texto: #1b2027;  --suave: #27466b;
+  --panel: #d2d7dc;  --pie: #1f2937;    --aviso: #f4f6f8;
+  --boton: #1b2027;  --boton-texto: #f4f6f8;
 }
 
 /* ===== GENERAL ===== */
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; }
 body {
-  margin: 0;
-  background: var(--fondo);
-  color: var(--texto);
+  margin: 0; background: var(--fondo); color: var(--texto);
   font: 17px/1.55 "Familjen Grotesk", Arial, sans-serif;
 }
 h1, h2, h3 { line-height: 1.08; margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(36px, 5.4vw, 64px); }
+h1 { font-size: clamp(36px, 5.2vw, 64px); }
 h2 { font-size: clamp(30px, 4vw, 44px); }
-h3 { font-size: 24px; }
+h3 { font-size: 20px; }
 p  { margin: 0 0 12px; max-width: 62ch; }
 a  { color: inherit; text-underline-offset: 4px; }
-a:focus-visible { outline: 3px solid var(--medios); outline-offset: 3px; }
+img, svg { display: block; max-width: 100%; }
+a:focus-visible, button:focus-visible, label:focus-within { outline: 3px solid var(--acero); outline-offset: 3px; }
 
-/* Avisos de "Falta: ...". Se borran cuando esté el contenido. */
-.falta { background: #fff0c9; color: #5a4100; padding: 6px 10px; font-size: 15px; width: fit-content; }
+/* Avisos de "Falta: ...". Desaparecen cuando esté el contenido. */
+.falta { background: var(--aviso); color: var(--texto); padding: 6px 10px; font-size: 15px; width: fit-content; }
 
 /* ===== MENÚ ===== */
 header {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 0 24px; padding: 12px max(5vw, 16px);
+  gap: 0 24px; padding: 12px var(--margen);
 }
 header a { text-decoration: none; padding: 10px 0; display: inline-block; }
 header a:hover { text-decoration: underline; }
-nav { display: flex; gap: 22px; }
+header nav { display: flex; gap: 22px; }
+/* Lunita: vacía en modo claro, llena en modo oscuro */
+#luna {
+  width: 44px; height: 44px; margin: 0 -13px; padding: 0; border: 0; background: none;
+  display: grid; place-items: center; color: inherit; opacity: .55; cursor: pointer; align-self: center;
+}
+#luna:hover, #luna:focus-visible { opacity: 1; }
+#luna path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.oscuro #luna path { fill: currentColor; }
 .nombre { font-weight: 700; font-size: 20px; }
 
-/* ===== INICIO ===== */
-.texto { padding: clamp(28px, 5vw, 64px) max(5vw, 16px) 32px; }
-.texto h1 { max-width: 14ch; }
-.texto p { font-size: 20px; max-width: 44ch; margin: 18px 0 24px; }
+/* ===== INICIO: texto a la izquierda, tu foto a la derecha ===== */
+#inicio {
+  display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 32px 48px;
+  padding: clamp(20px, 3vw, 40px) var(--margen) clamp(40px, 5vw, 72px);
+}
+#inicio p { font-size: 20px; max-width: 42ch; margin: 18px 0 24px; }
+.retrato { width: 100%; max-width: 400px; height: auto; border-radius: 50%; background: var(--acero); justify-self: end; }
 .boton {
   display: inline-block; padding: 12px 22px; font-weight: 700; text-decoration: none;
-  background: var(--texto); color: #fff;
+  background: var(--boton); color: var(--boton-texto);
 }
-.boton:hover { background: var(--graves); }
-svg { display: block; width: 100%; height: clamp(200px, 38vh, 400px); }
-path.graves { fill: var(--graves); }
-path.medios { fill: var(--medios); fill-opacity: .92; }
-path.agudos { fill: var(--agudos); fill-opacity: .94; }
-.vias { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; font-weight: 700; padding-top: 10px; }
+.boton:hover { background: var(--acero); color: #13161a; }
 
-/* ===== PROYECTOS Y SOBRE MÍ ===== */
-#proyectos, #sobre-mi { padding: clamp(48px, 7vw, 96px) max(5vw, 16px); }
-#proyectos h2 { margin-bottom: 28px; }
-article, #sobre-mi, footer { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px 40px; }
-article { padding: 26px 0; border-top: 2px solid var(--texto); }
-#sobre-mi { background: var(--agudos); }
-#sobre-mi h3 { margin: 26px 0 8px; }
+/* ===== GRILLA DE PROYECTOS ===== */
+#proyectos { padding: 24px var(--margen) clamp(48px, 7vw, 96px); }
+.filtros { border: 0; padding: 0; margin: 18px 0 26px; display: flex; flex-wrap: wrap; gap: 8px; }
+.filtros legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.filtros label { padding: 8px 16px; border: 2px solid var(--texto); cursor: pointer; font-weight: 500; }
+.filtros input { position: absolute; opacity: 0; pointer-events: none; }
+.filtros label:has(:checked) { background: var(--boton); color: var(--boton-texto); }
 
-/* ===== CONTACTO ===== */
-footer { background: var(--graves); color: #fff; padding: clamp(48px, 7vw, 88px) max(5vw, 16px); }
+.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(150px, 22%), 1fr)); gap: 26px 20px; }
+.cuadro { text-decoration: none; }
+.cuadro h3 { padding-top: 10px; }
+.cuadro:hover h3 { text-decoration: underline; }
+.foto { position: relative; aspect-ratio: 1; overflow: hidden; }
+.foto svg, .foto img { width: 100%; height: 100%; object-fit: cover; }
+
+/* En el celular no hay mouse: el resumen queda a la vista, debajo del título */
+.cuadro p { margin: 6px 0 0; font-size: 15px; line-height: 1.35; }
+
+/* Con mouse: el resumen aparece encima de la imagen */
+@media (hover: hover) {
+  .cuadro { position: relative; }
+  .cuadro p {
+    position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 1; margin: 0; padding: 18px;
+    display: flex; align-items: end; background: rgb(31 55 84 / .94); color: #fff; font-size: 18px;
+    opacity: 0; transition: opacity .18s;
+  }
+  .cuadro:hover p, .cuadro:focus-visible p { opacity: 1; }
+}
+
+/* Filtros: esconden los cuadros que no son del tema elegido */
+body:has(#t-acustica:checked)    .cuadro:not(.acustica),
+body:has(#t-electronica:checked) .cuadro:not(.electronica),
+body:has(#t-audio:checked)       .cuadro:not(.audio),
+body:has(#t-codigo:checked)      .cuadro:not(.codigo),
+body:has(#t-diseno:checked)      .cuadro:not(.diseno) { display: none; }
+
+/* ===== PÁGINA DE CADA PROYECTO ===== */
+.ficha { display: grid; grid-template-columns: 1fr 1.3fr; gap: 28px 56px; padding: 24px var(--margen) 56px; align-items: start; }
+.temas { margin-top: 14px; font-weight: 700; color: var(--suave); }
+.resumen { font-size: 21px; }
+.seguir { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 0 var(--margen) 56px; font-weight: 700; }
+.seguir a { padding: 10px 0; }
+
+/* ===== SOBRE MÍ Y CONTACTO ===== */
+#sobre-mi, footer { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px 40px; padding: clamp(48px, 7vw, 88px) var(--margen); }
+#sobre-mi { background: var(--panel); }
+#sobre-mi h3 { margin: 26px 0 8px; font-size: 24px; }
+footer { background: var(--pie); color: #eceff2; }
+footer .falta { background: #2c333c; color: #eceff2; }
 footer a { font-size: 22px; }
 
-/* ===== CELULAR: todo en una sola columna ===== */
+/* ===== CELULAR ===== */
 @media (max-width: 640px) {
-  article, #sobre-mi, footer { grid-template-columns: 1fr; }
+  #inicio, .ficha, #sobre-mi, footer { grid-template-columns: 1fr; }
+  .retrato { justify-self: start; max-width: 260px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cuadro p { transition: none; } }
