@@ -49,7 +49,7 @@
     <div class="arranque">
       <button id="motor" class="boton" type="button" aria-pressed="false">Encender el motor</button>
       <button id="detener" class="boton borde" type="button">Detener todo</button>
-      <p id="lectura" role="status">Con auriculares se aprecia mejor.</p>
+      <p id="lectura" role="status">Encendé el motor para acelerar. Con auriculares se aprecia mejor.</p>
     </div>
 
     <div class="controles">
@@ -142,6 +142,8 @@
   .controles button:disabled { opacity: .38; cursor: not-allowed; }
   .controles label { display: grid; grid-template-columns: 1fr auto; margin-bottom: 4px; }
   .controles input { grid-column: 1 / -1; width: 100%; height: 30px; margin: 0; accent-color: #d9694e; }
+  .controles label:has(:disabled) { opacity: .45; }
+  .controles input:disabled { cursor: not-allowed; }
   .controles output { font-variant-numeric: tabular-nums; }
   .eventos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: start; }
   .eventos legend { float: left; grid-column: 1 / -1; margin-bottom: 0; }
@@ -449,9 +451,11 @@
     $$("[data-estado]").forEach((b) => b.setAttribute("aria-pressed", estado[b.dataset.estado] === b.dataset.valor));
     $$("[data-evento]").forEach((b) => { const ev = b.dataset.evento; b.disabled = !disponible(ev); if (b.disabled) estado[ev] = false; b.title = CUANDO[ev] || ""; b.setAttribute("aria-pressed", estado[ev]); });
     $$("[data-mantener]").forEach((b) => b.classList.toggle("suena", estado[b.dataset.mantener]));
+    // Con el motor apagado no se puede acelerar ni cambiar la velocidad o las RPM
+    for (const q of ["#velocidad", "#rpm", "[data-mantener=acelerar]", "[data-mantener=vacio]"]) $(q).disabled = !estado.motor;
     $("#motor").setAttribute("aria-pressed", estado.motor); $("#motor").textContent = estado.motor ? "Apagar el motor" : "Encender el motor";
     const a = estado.motor && alerta(estado.nafta);
-    const texto = estado.nafta <= 0 ? "Sin nafta: el motor se apagó." : a ? `Alerta de nafta cada ${a.cada} s.` : estado.motor ? "Mantené apretado Acelerar, Derrapar o Bocina." : "Con auriculares se aprecia mejor.";
+    const texto = estado.nafta <= 0 ? "Sin nafta: el motor se apagó." : a ? `Alerta de nafta cada ${a.cada} s.` : estado.motor ? "Mantené apretado Acelerar, Derrapar o Bocina." : "Encendé el motor para acelerar. Con auriculares se aprecia mejor.";
     if ($("#lectura").textContent !== texto) $("#lectura").textContent = texto;
   }
   const quieta = () => Object.assign(estado, { motor: false, velocidad: 0, rpm: 1000, acelerar: false, vacio: false });
@@ -465,7 +469,7 @@
   $("#cobrar").onclick = () => { prepararAudio(); const [n, db, cents] = monedas(); const ya = () => cargar(n) && tocar(n, maestro, { db, cents }); if (!ya()) sonidos[n].pedido.then(ya); };
   $$("[data-mantener]").forEach((b) => {
     const ev = b.dataset.mantener;
-    const si = () => { if (estado[ev]) return; prepararAudio(); estado[ev] = true; if ((ev === "acelerar" || ev === "vacio") && estado.nafta > 0) estado.motor = true; mostrar(); };
+    const si = () => { if (estado[ev]) return; prepararAudio(); estado[ev] = true; mostrar(); };
     const no = () => { if (estado[ev]) { estado[ev] = false; mostrar(); } };
     b.onpointerdown = (e) => { b.setPointerCapture(e.pointerId); si(); };
     b.onpointerup = b.onpointercancel = b.onlostpointercapture = b.onblur = no;
