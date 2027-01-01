@@ -89,6 +89,13 @@ def version(archivo):
     return f"{archivo}?v={crc32((AQUI / archivo).read_bytes().replace(bytes([13]), b''))}"
 
 
+def iconos(base=""):
+    """El favicon: el iconito de la pestaña. SVG para los navegadores nuevos, .ico para los viejos y PNG para iPhone."""
+    return f'''<link rel="icon" href="{base}favicon.ico" sizes="32x32">
+  <link rel="icon" href="{base}favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{base}apple-touch-icon.png">'''
+
+
 def pagina(titulo, cuerpo, base=""):
     # En el inicio el nombre ya está en grande, así que en el menú va solo en las páginas de proyectos
     nombre = f'    <a class="nombre" href="{base}index.html">{NOMBRE}</a>\n' if base else ""
@@ -100,6 +107,7 @@ def pagina(titulo, cuerpo, base=""):
   <title>{escape(titulo)}</title>
   <meta name="description" content="Portfolio de {NOMBRE}, {TITULO.lower()}.">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
+  {iconos(base)}
   <link rel="stylesheet" href="{base}{version("estilos.css")}">
   <script src="{base}{version("tema.js")}"></script>
 </head>
@@ -212,6 +220,7 @@ def armar_tarjeta():
   <title>{NOMBRE} | Tarjeta</title>
   <meta name="description" content="Tarjeta de {NOMBRE}, {TITULO.lower()}.">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
+  {iconos()}
   <link rel="stylesheet" href="{version("estilos.css")}">
 </head>
 <body class="pagina-tarjeta">
