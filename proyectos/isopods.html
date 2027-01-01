@@ -137,11 +137,11 @@
   <section>
     <h2>Identidad visual</h2>
     <p>El logo evolucionó desde una representación literal de los protectores hasta una trama de puntos con forma de onda.</p>
-    <div class="fotos">
-      <img src="../img/isopods-logo-1.webp" alt="Primera prueba de logo, con dos tapones dibujados" width="600" height="300" loading="lazy">
-      <img src="../img/isopods-logo-2.webp" alt="Segunda prueba, con un triángulo" width="600" height="300" loading="lazy">
-      <img src="../img/isopods-logo-3.webp" alt="Logo con la trama de puntos, en azul" width="600" height="300" loading="lazy">
-      <img src="../img/isopods-logo-4.webp" alt="Logo final en blanco sobre negro" width="600" height="300" loading="lazy">
+    <div class="fotos progresion">
+      <div><img src="../img/isopods-logo-1.webp" alt="Primera prueba de logo, con dos tapones dibujados" width="600" height="300" loading="lazy"></div>
+      <div><img src="../img/isopods-logo-2.webp" alt="Segunda prueba, con un triángulo" width="600" height="300" loading="lazy"></div>
+      <div><img src="../img/isopods-logo-3.webp" alt="Logo con la trama de puntos, en azul" width="600" height="300" loading="lazy"></div>
+      <div><img src="../img/isopods-logo-4.webp" alt="Logo final en blanco sobre negro" width="600" height="300" loading="lazy"></div>
     </div>
   </section>
 </div>
@@ -196,6 +196,15 @@
 
   /* Fotos en fila */
   .fotos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 22px; }
+
+  /* Línea de progresión debajo de los logos: un punto por versión y una flecha al final */
+  .progresion > div { position: relative; padding-bottom: 30px; }
+  .progresion > div::before { content: ""; position: absolute; left: 0; bottom: 8px; width: calc(100% + 16px); height: 1px; background: var(--texto); opacity: .55; }
+  .progresion > div:last-child::before { width: 100%; }
+  .progresion > div::after { content: ""; position: absolute; left: calc(50% - 4px); bottom: 4px; width: 9px; height: 9px; border-radius: 50%; background: var(--texto); }
+  .progresion > div:last-child::after { background: var(--acento); }   /* la versión final */
+  .progresion { position: relative; }
+  .progresion::after { content: ""; position: absolute; right: 1px; bottom: 4.5px; width: 7px; height: 7px; border: solid var(--texto); border-width: 1px 1px 0 0; transform: rotate(45deg); opacity: .55; }
 
   /* Datos de la encuesta y barras */
   .numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 40px; margin-top: 22px; }
