@@ -69,7 +69,7 @@ header nav { display: flex; gap: 22px; margin-left: auto; }
 #inicio p { font-size: 20px; max-width: 42ch; margin: 18px 0 24px; }
 #inicio .titulo { font-size: clamp(21px, 2.4vw, 27px); font-weight: 700; line-height: 1.25; color: var(--suave); margin: 8px 0 0; }
 #inicio .titulo + p { margin-top: 14px; }
-.retrato { width: 170px; height: auto; border-radius: 50%; background: var(--acero); }
+.retrato { width: 170px; height: auto; border-radius: 50%; background: #cdb9a3; }   /* arena: se despega de la remera */
 .boton {
   display: inline-block; padding: 12px 22px; font-weight: 700; text-decoration: none;
   background: var(--acento); color: #ffffff;
