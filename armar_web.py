@@ -57,7 +57,7 @@ PROYECTOS = [
     ("estudio-mastering", "Estudio de mastering", "diseno acustica",
      "Dibujo técnico de un estudio de mastering.", dibujos.mastering),
     ("efecto-gibbs", "Efecto de Gibbs", "codigo",
-     "Por qué una onda cuadrada hecha con senos siempre se pasa en los bordes.", dibujos.gibbs),
+     "Programa en Python que mide cuánto se pasa una serie de Fourier en cada salto de la señal.", dibujos.gibbs),
     ("pre-valvular", "Preamplificador phono valvular", "electronica",
      "Preamplificador a válvulas para bandeja giradiscos.", dibujos.valvula),
     ("acustica-salas", "Concert hall y galpón", "acustica diseno",

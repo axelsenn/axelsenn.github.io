@@ -1,0 +1,361 @@
+<!-- Contenido de la página del efecto de Gibbs.
+     Para cambiar un texto, editalo acá y después ejecutá: python armar_web.py
+
+     Cómo funciona: la página descarga Python (Pyodide) y corre img/efecto-gibbs-programa.py tal cual está.
+     En el navegador no existe PySimpleGUI, así que el "puente" de abajo lo reemplaza y dibuja las ventanas en HTML.
+     Si cambiás el programa, reemplazá ese archivo y listo. -->
+<div class="gibbs">
+
+  <section class="escritorio" id="escritorio" aria-label="Programa">
+    <div class="ventana" id="inicio-programa">
+      <div class="barra"><span>Programa para demostración del efecto de Gibbs</span></div>
+      <div class="poster">
+        <img src="../img/efecto-gibbs-original.webp" alt="Gráficos del programa: diente de sierra con 10, 20, 50 y 80 armónicos" width="857" height="719">
+        <div class="arranque">
+          <button id="ejecutar" class="boton" type="button">Ejecutar el programa</button>
+          <p id="estado" role="status">Corre en Python, acá mismo. La primera vez descarga unos 20 MB.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ventana dialogo" id="dialogo" hidden>
+      <div class="barra"><span id="titulo"></span><button id="cerrar" type="button" aria-label="Cerrar ventana">✕</button></div>
+      <form id="cuerpo" novalidate></form>
+    </div>
+    <div class="ventana figura" id="figura" hidden>
+      <div class="barra"><span>Figure 1</span></div>
+      <canvas id="lienzo" role="img" aria-label="Gráficos de la aproximación, con un control deslizante de armónicos abajo"></canvas>
+    </div>
+    <p id="aviso" role="status"></p>
+  </section>
+
+  <section>
+    <h2>Qué muestra</h2>
+    <p>El diente de sierra tiene un salto en cada período. Al sumar armónicos, el error cuadrático medio baja, pero el sobrepico no desaparece: se angosta y se acerca al salto. Su altura tiende a 8,95 % del salto por lado, 17,9 % en total.</p>
+    <p>La triangular es continua, sin saltos. Su serie converge sin sobrepico y con pocos armónicos.</p>
+  </section>
+
+  <section>
+    <h2>Cálculo</h2>
+    <div class="dos">
+      <dl>
+        <dt>Diente de sierra</dt><dd>f(t) = π − ∑ (2/n) sen(nt)</dd>
+        <dt>Triangular</dt><dd>f(t) = π + (4/π) ∑ [((−1)ⁿ − 1)/n²] cos(nt)</dd>
+        <dt>Efecto de Gibbs</dt><dd>2 (máx f − 2π) / 2π, contando los dos lados del salto</dd>
+        <dt>Entrada</dt><dd>Cantidad de armónicos, o error máximo: el programa busca cuántos hacen falta, hasta 100</dd>
+        <dt>Herramientas</dt><dd>NumPy, SciPy, Matplotlib y PySimpleGUI</dd>
+      </dl>
+<pre><code># Definir función de aproximación
+for i in range(1,int(n)+1):
+    f = (2/i) * sin(i*t) + f
+f = pi - f
+
+## Definir función real
+sierra = (sawtooth(t, width=1)+1)*pi
+
+# Calcular efecto de Gibbs
+Gibbs = (max(f) - 2*pi)*2
+Gibbs_porcentual = (Gibbs/(2*pi))*100
+
+# Calcular ECM
+ECM = (f-sierra)**2
+ECM = (1/len(ECM))*sum(ECM)</code></pre>
+    </div>
+    <p class="bajar"><a class="boton borde" id="codigo" href="../img/efecto-gibbs-programa.py" download>Descargar el código (.py)</a></p>
+  </section>
+</div>
+
+<style>
+  /* Estilos que usa solo esta página */
+  .ficha { display: block; }
+  .ficha > .foto, .ficha .temas { display: none; }   /* la imagen cuadrada se usa solo en el inicio */
+  .ficha h1 { font-size: clamp(44px, 6.4vw, 96px); }
+  .ficha .resumen { font-size: clamp(20px, 2vw, 27px); line-height: 1.3; margin: 14px 0 26px; }
+  .gibbs section + section { padding-top: clamp(48px, 7vw, 88px); }
+  .gibbs h2 { margin-bottom: 14px; }
+  .gibbs [hidden] { display: none; }
+
+  /* El "escritorio" y las ventanas del programa. Los colores son los de PySimpleGUI. */
+  .escritorio {
+    position: relative; background: var(--panel); padding: clamp(12px, 3vw, 40px) clamp(10px, 3vw, 40px) 46px;
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px;
+  }
+  .escritorio.andando { min-height: min(760px, 88vh); }
+  .ventana { background: #fff; color: #1b2027; box-shadow: 0 12px 34px rgb(20 28 34 / .28); border: 1px solid rgb(20 28 34 / .35); }
+  .barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; padding-left: 12px; font-size: 14px; background: #f3f4f6; }
+  .barra button { width: 44px; height: 36px; border: 0; background: none; font-size: 14px; color: inherit; cursor: pointer; }
+  .barra button:hover { background: #c42b1c; color: #fff; }
+  #inicio-programa { width: min(100%, 760px); }
+  .poster { position: relative; }
+  .poster img { width: 100%; height: auto; opacity: .16; }
+  .arranque { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 16px; text-align: center; }
+  .arranque p { margin: 0; font-weight: 500; max-width: 34ch; }
+  .arranque .boton { border: 0; font: inherit; font-weight: 700; font-size: 19px; padding: 16px 28px; cursor: pointer; }
+  .arranque .boton:disabled { opacity: .6; cursor: progress; }
+
+  .dialogo { width: min(100%, 372px); } .dialogo .barra { font-size: 13.5px; line-height: 1.25; }
+  #cuerpo { background: #64778d; color: #fff; padding: 14px; display: grid; gap: 10px; font: 15px/1.35 Helvetica, Arial, sans-serif; }
+  .fila { display: flex; flex-wrap: wrap; gap: 10px; min-height: 20px; }
+  #cuerpo button { background: #283b5b; color: #fff; border: 1px solid #1d2b43; font: inherit; padding: 9px 14px; cursor: pointer; }
+  #cuerpo button:hover { background: #3a5480; }
+  #cuerpo input { width: 100%; background: #f0f3f7; color: #000; border: 1px solid #1d2b43; border-radius: 0; font: inherit; font-size: 16px; padding: 7px 8px; }
+  #cuerpo input.mal { outline: 3px solid var(--acento); }
+  .figura { flex: 1 1 480px; max-width: 800px; }
+  .figura canvas { display: block; width: 100%; touch-action: pan-y; cursor: default; }
+  #aviso { position: absolute; left: 16px; right: 16px; bottom: 12px; margin: 0; max-width: none; text-align: center; font-size: 15px; }
+
+  .dos { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px 56px; align-items: start; margin-top: 22px; }
+  .dos dl { margin: 0; }
+  .dos dt { font-weight: 700; border-top: 1px solid color-mix(in srgb, var(--texto) 25%, transparent); padding-top: 9px; }
+  .dos dd { margin: 0 0 11px; }
+  .gibbs pre { margin: 0; padding: 20px clamp(16px, 2.4vw, 28px); background: var(--panel); overflow-x: auto; font: 15px/1.6 ui-monospace, Consolas, Menlo, monospace; }
+  .gibbs code { font: inherit; }
+  .bajar { margin-top: 26px; }
+  @media (max-width: 860px) { .dos { grid-template-columns: 1fr; } .figura { flex-basis: 100%; } }
+</style>
+
+<!-- PUENTE EN PYTHON: reemplaza lo que no existe en el navegador -->
+<script type="text/python" id="puente">
+import sys, types, re, json, warnings
+import numpy as np
+import matplotlib
+matplotlib.use("agg")
+import matplotlib.pyplot as plt
+from matplotlib.backend_bases import MouseEvent
+from js import pagina          # las funciones de JavaScript que dibujan las ventanas
+warnings.filterwarnings("ignore")
+
+# ---------- PySimpleGUI: mismas clases que usa el programa, pero las ventanas son HTML
+class Elemento:
+    def __init__(self, tipo, texto="", key=None):
+        self.tipo, self.texto, self.key = tipo, texto, key
+    def update(self, texto, text_color=None):
+        pagina.cambiarTexto(self.key, texto, text_color)
+
+class Window:
+    a_la_vista = None          # la ventana que se está mostrando (se ve una por vez)
+    def __init__(self, titulo, layout):
+        self.titulo, self.layout, self.abierta = titulo, layout, True
+    async def read(self):
+        if not self.abierta:
+            return None, {}
+        if Window.a_la_vista is not self:
+            Window.a_la_vista = self
+            filas = [[dict(tipo=e.tipo, texto=e.texto, key=e.key) for e in fila] for fila in self.layout]
+            pagina.abrirVentana(self.titulo, json.dumps(filas))
+        evento, valores = json.loads(await pagina.esperarEvento())
+        return evento, valores
+    def __getitem__(self, key):
+        return next(e for fila in self.layout for e in fila if e.key == key)
+    def close(self):
+        if Window.a_la_vista is self:
+            Window.a_la_vista = None
+            pagina.cerrarVentana()
+        self.abierta = False
+
+sg = types.ModuleType("PySimpleGUI")
+sg.Text = lambda texto="", size=None, key=None: Elemento("texto", texto, key)
+sg.Input = lambda key=None: Elemento("campo", "", key)
+sg.Button = lambda texto: Elemento("boton", texto, texto)
+sg.Window, sg.WINDOW_CLOSED = Window, None
+sys.modules["PySimpleGUI"] = sg
+sys.modules["winsound"] = types.ModuleType("winsound")     # el programa lo importa pero no lo usa
+
+# ---------- SciPy pesa 14 MB y el programa usa solo sawtooth: va esa función sola, con la misma fórmula
+def sawtooth(t, width=1):
+    fase = np.mod(t, 2 * np.pi)
+    sube = fase < width * 2 * np.pi
+    y = np.empty_like(fase)
+    y[sube] = fase[sube] / (np.pi * width) - 1
+    y[~sube] = (np.pi * (width + 1) - fase[~sube]) / (np.pi * (1 - width)) if width < 1 else 1
+    return y
+scipy, senales = types.ModuleType("scipy"), types.ModuleType("scipy.signal")
+senales.sawtooth, scipy.signal = sawtooth, senales
+sys.modules.update({"scipy": scipy, "scipy.signal": senales})
+
+# ---------- El Matplotlib de hoy pide escribir valinit=n; el programa es de 2023 y pasa la n suelta
+import matplotlib.widgets
+class Slider(matplotlib.widgets.Slider):
+    def __init__(self, ax, label, valmin, valmax, valinit=0.5, **resto):
+        super().__init__(ax, label, valmin, valmax, valinit=valinit, **resto)
+matplotlib.widgets.Slider = Slider
+
+# ---------- Matplotlib: dibuja la figura en la página y le pasa los movimientos del mouse al Slider
+figura, pendiente = None, False
+
+def mostrar(block=None):
+    global figura
+    figura = plt.gcf()
+    for num in plt.get_fignums():
+        if num != figura.number:
+            plt.close(num)
+    figura.canvas.draw_idle = pedir_dibujo
+    dibujar()
+plt.show = mostrar
+
+def pedir_dibujo():
+    global pendiente
+    pendiente = True
+
+def dibujar():
+    global pendiente
+    pendiente = False
+    figura.canvas.draw()
+    ancho, alto = figura.canvas.get_width_height()
+    pagina.pintar(figura.canvas.buffer_rgba(), ancho, alto)
+
+def mouse(tipo, x, y):
+    """x, y van de 0 a 1 dentro de la figura, desde arriba a la izquierda."""
+    if figura is None:
+        return
+    ancho, alto = figura.canvas.get_width_height()
+    MouseEvent(tipo, figura.canvas, x * ancho, (1 - y) * alto, button=1)._process()
+    if pendiente:
+        dibujar()
+
+def tamano(pulgadas_x, pulgadas_y, pixeles):
+    plt.rcParams["figure.figsize"] = (pulgadas_x, pulgadas_y)
+    plt.rcParams["figure.dpi"] = pixeles / pulgadas_x
+
+async def correr(codigo):
+    """Corre el programa. Lo único que cambia es que en la web hay que *esperar* (await) cada ventana."""
+    from pyodide.code import eval_code_async
+    global figura
+    figura = None
+    plt.close("all")
+    await eval_code_async(re.sub(r"(window\w*\.read\(\))", r"await \1", codigo), {"__name__": "__main__"})
+</script>
+
+<script>
+(() => {
+  const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
+  const $ = id => document.getElementById(id);
+  let avisarEvento, graficando = false;
+
+  // ---------- Funciones que usa el puente de Python
+  window.pagina = {
+    abrirVentana(titulo, filas) {
+      $("titulo").textContent = titulo;
+      $("cuerpo").replaceChildren(...JSON.parse(filas).map((fila, i, todas) => {
+        const div = document.createElement("div");
+        div.className = "fila";
+        fila.forEach(e => {
+          const el = document.createElement({ texto: "span", campo: "input", boton: "button" }[e.tipo]);
+          if (e.key) el.dataset.key = e.key;
+          if (e.tipo === "campo") {
+            const pregunta = todas[i - 1][0].texto;          // el texto de la fila de arriba
+            el.inputMode = "decimal";
+            el.setAttribute("aria-label", pregunta);
+            el.dataset.entero = /armónicos/.test(pregunta) ? 1 : "";
+            el.value = /armónicos/.test(pregunta) ? "80" : /error/.test(pregunta) ? "0.1" : "4.5";   // valores de ejemplo
+          } else el.textContent = e.texto;
+          if (e.tipo === "boton") el.type = e.texto === "Graficar" ? "submit" : "button";
+          div.append(el);
+        });
+        return div;
+      }));
+      $("dialogo").hidden = false;
+    },
+    cerrarVentana() { $("dialogo").hidden = true; },
+    cambiarTexto(key, texto, color) {
+      const el = $("cuerpo").querySelector(`[data-key="${key}"]`);
+      if (el) { el.textContent = texto; el.style.color = color || ""; }
+    },
+    esperarEvento() {
+      // Si pidió un error que no se alcanza, el programa no grafica nada: se avisa acá
+      if (graficando) $("aviso").textContent = "No se llega a ese error con 100 armónicos.";
+      graficando = false;
+      return new Promise(listo => { avisarEvento = listo; });
+    },
+    pintar(pixeles, ancho, alto) {
+      graficando = false;
+      const datos = pixeles.getBuffer("u8clamped"), lienzo = $("lienzo");
+      if (lienzo.width !== ancho) lienzo.width = ancho;
+      if (lienzo.height !== alto) lienzo.height = alto;
+      lienzo.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(datos.data), ancho, alto), 0, 0);
+      datos.release();
+      $("figura").hidden = false;
+      $("aviso").textContent = "Arrastrá el control de armónicos, abajo del gráfico.";
+    },
+  };
+
+  // ---------- Botones y campos de las ventanas
+  function enviar(evento) {
+    const valores = {}, campos = [...$("cuerpo").querySelectorAll("input")];
+    let bien = true;
+    campos.forEach(c => {
+      const v = c.value.trim().replace(",", ".");
+      const sirve = (c.dataset.entero ? /^\d{1,3}$/ : /^\d*\.?\d+$/).test(v) && +v > 0 && +v <= 999;
+      c.classList.toggle("mal", !sirve);
+      bien = bien && sirve;
+      valores[c.dataset.key] = sirve ? v : "1";            // al salir, el programa igual lee los campos
+    });
+    if (evento === "Graficar" && !bien) { $("aviso").textContent = "Revisá el campo marcado: va un número mayor a 0."; return; }
+    if (!avisarEvento) return;
+    const avisar = avisarEvento;
+    avisarEvento = null;
+    graficando = evento === "Graficar";
+    $("aviso").textContent = graficando ? "Graficando…" : "";
+    setTimeout(() => avisar(JSON.stringify([evento, valores])), 30);   // deja que se vea el aviso
+  }
+  $("cuerpo").addEventListener("click", e => { if (e.target.type === "button") enviar(e.target.textContent); });
+  $("cuerpo").addEventListener("submit", e => { e.preventDefault(); enviar("Graficar"); });
+  $("cerrar").addEventListener("click", () => enviar(null));
+
+  // ---------- Arranque
+  async function arrancar() {
+    const estado = t => { $("estado").textContent = t; };
+    $("ejecutar").disabled = true;
+    try {
+      estado("Descargando Python…");
+      if (!window.loadPyodide) await new Promise((listo, error) => {
+        const s = document.createElement("script");
+        s.src = PYODIDE + "pyodide.js"; s.onload = listo; s.onerror = () => { s.remove(); error(new Error("sin conexión")); };
+        document.head.append(s);
+      });
+      const [py, codigo] = await Promise.all([loadPyodide({ indexURL: PYODIDE }), fetch($("codigo").href).then(r => r.text())]);
+      estado("Descargando NumPy y Matplotlib…");
+      await py.loadPackage(["numpy", "matplotlib"]);
+      estado("Abriendo el programa…");
+      await new Promise(r => setTimeout(r, 30));
+      py.runPython($("puente").textContent);
+      conectarMouse(py.globals.get("mouse"));
+      const correr = py.globals.get("correr"), tamano = py.globals.get("tamano");
+      $("inicio-programa").hidden = true;
+      $("escritorio").classList.add("andando");
+      // Tamaño de la figura: en el celular, más angosta para que se lea
+      const ancho = Math.min(800, $("escritorio").clientWidth - 20), nitidez = Math.min(2, devicePixelRatio || 1);
+      if (ancho < 560) tamano(6.2, 6.4, Math.round(ancho * nitidez)); else tamano(8.57, 7.19, Math.round(800 * nitidez));
+      for (;;) {                                          // al salir, el programa vuelve a empezar
+        $("figura").hidden = true;
+        await correr(codigo);
+      }
+    } catch (e) {
+      console.error(e);
+      $("inicio-programa").hidden = false; $("dialogo").hidden = $("figura").hidden = true;
+      $("escritorio").classList.remove("andando"); $("aviso").textContent = "";
+      $("ejecutar").disabled = false;
+      estado("No se pudo abrir el programa. Revisá la conexión y probá de nuevo.");
+    }
+  }
+  $("ejecutar").addEventListener("click", arrancar);
+
+  // Mouse y dedo sobre el gráfico. Se procesa un movimiento por cuadro, el último.
+  let conectado = false;
+  function conectarMouse(mouse) {
+    if (conectado) return;
+    conectado = true;
+    const l = $("lienzo");
+    let apretado = false, ultimo = null;
+    const donde = e => { const c = l.getBoundingClientRect(); return [(e.clientX - c.left) / c.width, (e.clientY - c.top) / c.height]; };
+    const soltar = e => { if (!apretado) return; apretado = false; if (ultimo) { mouse("motion_notify_event", ...ultimo); ultimo = null; } mouse("button_release_event", ...donde(e)); };
+    l.addEventListener("pointerdown", e => { apretado = true; l.setPointerCapture(e.pointerId); mouse("button_press_event", ...donde(e)); });
+    l.addEventListener("pointermove", e => {
+      if (!apretado) return;
+      if (!ultimo) requestAnimationFrame(() => { if (ultimo) { const u = ultimo; ultimo = null; mouse("motion_notify_event", ...u); } });
+      ultimo = donde(e);
+    });
+    l.addEventListener("pointerup", soltar);
+    l.addEventListener("pointercancel", soltar);
+  }
+})();
+</script>
