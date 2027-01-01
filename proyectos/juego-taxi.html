@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sonido para un juego de taxi | Axel Senn</title>
+  <title>Game Audio | Axel Senn</title>
   <meta name="description" content="Portfolio de Axel Senn, ingeniería de sonido.">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
   <link rel="icon" href="../favicon.ico" sizes="32x32">
@@ -28,15 +28,463 @@
     <article class="ficha">
       <div class="foto"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="0" y="0" width="400" height="400" fill="var(--azul)" rx="0"/><circle cx="320" cy="80" r="34" fill="var(--blanco)"/><rect x="0" y="130" width="75" height="200" fill="var(--tinta)" rx="0"/><rect x="12" y="148" width="9" height="13" fill="var(--claro)" rx="0"/><rect x="12" y="208" width="9" height="13" fill="var(--claro)" rx="0"/><rect x="34" y="178" width="9" height="13" fill="var(--claro)" rx="0"/><rect x="56" y="148" width="9" height="13" fill="var(--claro)" rx="0"/><rect x="56" y="208" width="9" height="13" fill="var(--claro)" rx="0"/><rect x="85" y="90" width="70" height="200" fill="var(--tinta)" rx="0"/><rect x="97" y="108" width="9" height="13" fill="var(--claro)" rx="0"/><rect x="97" y="168" width="9" height="13" fill="var(--claro)" rx="0"/><rect x="119" y="138" width="9" height="13" fill="var(--claro)" rx="0"/><rect x="165" y="150" width="85" height="200" fill="var(--tinta)" rx="0"/><rect x="177" y="168" width="9" height="13" fill="var(--claro)" rx="0"/><rect x="177" y="228" width="9" height="13" fill="var(--claro)" rx="0"/><rect x="199" y="198" width="9" height="13" fill="var(--claro)" rx="0"/><rect x="221" y="168" width="9" height="13" fill="var(--claro)" rx="0"/><rect x="221" y="228" width="9" height="13" fill="var(--claro)" rx="0"/><rect x="262" y="115" width="60" height="200" fill="var(--tinta)" rx="0"/><rect x="274" y="133" width="9" height="13" fill="var(--claro)" rx="0"/><rect x="274" y="193" width="9" height="13" fill="var(--claro)" rx="0"/><rect x="296" y="163" width="9" height="13" fill="var(--claro)" rx="0"/><rect x="332" y="160" width="68" height="200" fill="var(--tinta)" rx="0"/><rect x="344" y="178" width="9" height="13" fill="var(--claro)" rx="0"/><rect x="344" y="238" width="9" height="13" fill="var(--claro)" rx="0"/><rect x="366" y="208" width="9" height="13" fill="var(--claro)" rx="0"/><rect x="0" y="318" width="400" height="82" fill="#0b0e12" rx="0"/><rect x="20" y="368" width="55" height="7" fill="var(--blanco)" rx="0"/><rect x="120" y="368" width="55" height="7" fill="var(--blanco)" rx="0"/><rect x="220" y="368" width="55" height="7" fill="var(--blanco)" rx="0"/><rect x="320" y="368" width="55" height="7" fill="var(--blanco)" rx="0"/><polygon points="118,262 150,208 258,208 296,262" fill="var(--claro)"/><rect x="66" y="258" width="276" height="62" fill="var(--claro)" rx="14"/><polygon points="136,260 159,220 199,220 199,260" fill="var(--blanco)"/><polygon points="211,260 211,220 252,220 276,260" fill="var(--blanco)"/><rect x="76" y="284" width="22" height="9" fill="var(--tinta)" rx="0"/><rect x="98" y="293" width="22" height="9" fill="var(--tinta)" rx="0"/><rect x="120" y="284" width="22" height="9" fill="var(--tinta)" rx="0"/><rect x="142" y="293" width="22" height="9" fill="var(--tinta)" rx="0"/><rect x="164" y="284" width="22" height="9" fill="var(--tinta)" rx="0"/><rect x="186" y="293" width="22" height="9" fill="var(--tinta)" rx="0"/><rect x="208" y="284" width="22" height="9" fill="var(--tinta)" rx="0"/><rect x="230" y="293" width="22" height="9" fill="var(--tinta)" rx="0"/><rect x="252" y="284" width="22" height="9" fill="var(--tinta)" rx="0"/><rect x="274" y="293" width="22" height="9" fill="var(--tinta)" rx="0"/><rect x="296" y="284" width="22" height="9" fill="var(--tinta)" rx="0"/><rect x="180" y="190" width="52" height="18" fill="var(--acento)" rx="3"/><circle cx="130" cy="322" r="28" fill="var(--tinta)"/><circle cx="130" cy="322" r="12" fill="var(--blanco)"/><circle cx="280" cy="322" r="28" fill="var(--tinta)"/><circle cx="280" cy="322" r="12" fill="var(--blanco)"/></svg></div>
       <div>
-        <h1>Sonido para un juego de taxi</h1>
+        <h1>Game Audio</h1>
         <p class="temas">Audio para cine y juegos</p>
         <p class="resumen">Diseño sonoro para un juego estilo Taxi Driver.</p>
-        <p class="falta">Falta: qué problema resolvía, qué hiciste, resultado, y fotos, audio, código o PDF.</p>
+        <!-- Contenido de la página de game audio (taxi).
+     Para cambiar un texto, editalo acá y después ejecutá: python armar_web.py
+
+     Cómo funciona la sesión interactiva: es una recreación en el navegador de la sesión de Wwise (no es Wwise).
+     - "estado" guarda los States, los parámetros (RTPC) y los eventos prendidos.
+     - "C" tiene las curvas del proyecto y "niveles()" los volúmenes: salen de los .wwu de Wwise.
+     - "ARCHIVOS" y "CAPAS" tienen los sonidos (img/juego-taxi-*.m4a), recortados de la carpeta Originals. -->
+<div class="taxi">
+
+  <section class="sesion" aria-label="Sesión interactiva">
+    <svg id="escena" viewBox="0 0 900 260" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Taxi en la ruta, según la hora, el lugar y el clima">
+      <rect id="cielo" width="900" height="260"/>
+      <circle id="astro" r="17"/>
+      <g id="ciudad"></g>
+      <g id="campo" style="opacity:0"><path d="M0 200Q120 130 260 185T540 170T900 190V260H0Z"/><path d="M0 215Q200 165 430 205T900 200V260H0Z" opacity=".6"/></g>
+      <rect y="208" width="900" height="52" fill="#12161b"/>
+      <line id="linea" x1="-60" x2="960" y1="243" y2="243" stroke="#f4f6f8" stroke-width="3" stroke-dasharray="36 24"/>
+      <g id="auto" transform="translate(390 150)">
+        <path d="M30 34 46 6Q49 1 55 1H96Q102 1 106 6L124 34Z" fill="#c6cfd3"/>
+        <path d="M42 32 54 10H73V32ZM79 32V10H95L109 32Z" fill="#252b34"/>
+        <rect y="32" width="150" height="31" rx="8" fill="#c6cfd3"/>
+        <rect x="62" y="-8" width="26" height="9" rx="2" fill="#bf4d33"/>
+        <path d="M6 46H144" stroke="#252b34" stroke-width="6" stroke-dasharray="6 6"/>
+        <rect x="144" y="38" width="6" height="8" fill="#fff3d6"/>
+        <g class="rueda" transform="translate(32 64)"><circle r="14" fill="#171b20"/><path d="M-6 0H6M0-6V6" stroke="#f4f6f8" stroke-width="3"/></g>
+        <g class="rueda" transform="translate(117 64)"><circle r="14" fill="#171b20"/><path d="M-6 0H6M0-6V6" stroke="#f4f6f8" stroke-width="3"/></g>
+      </g>
+      <g id="gotas" stroke="#c6cfd3" stroke-width="1.5" opacity="0"></g>
+      <path id="cabina" style="opacity:0" d="M0 0H900V260H0ZM150 22Q140 22 132 40L70 215H830L768 40Q760 22 750 22Z" fill="#171b20" fill-rule="evenodd"/>
+    </svg>
+
+    <div class="arranque">
+      <button id="motor" class="boton" type="button" aria-pressed="false">Encender el motor</button>
+      <button id="detener" class="boton borde" type="button">Detener todo</button>
+      <p id="lectura" role="status">Con auriculares se aprecia mejor.</p>
+    </div>
+
+    <div class="controles">
+      <fieldset><legend>Estados</legend>
+        <div class="opcion" role="group" aria-label="Zona"><span>Zona</span><button type="button" data-estado="zona" data-valor="ciudad">Ciudad</button><button type="button" data-estado="zona" data-valor="campo">Campo</button></div>
+        <div class="opcion" role="group" aria-label="Cámara"><span>Cámara</span><button type="button" data-estado="camara" data-valor="exterior">Exterior</button><button type="button" data-estado="camara" data-valor="interior">Interior</button></div>
+        <div class="opcion" role="group" aria-label="Lluvia"><span>Lluvia</span><button type="button" data-estado="lluvia" data-valor="no">No</button><button type="button" data-estado="lluvia" data-valor="si">Sí</button></div>
+        <div class="opcion" role="group" aria-label="Pasajeros"><span>Pasajeros</span><button type="button" data-estado="pasaje" data-valor="uno">Uno</button><button type="button" data-estado="pasaje" data-valor="grupo">Grupo</button></div>
+      </fieldset>
+      <fieldset><legend>Parámetros</legend>
+        <label>Velocidad <output></output><input type="range" id="velocidad" min="0" max="120" value="0"></label>
+        <label>RPM <output></output><input type="range" id="rpm" min="1000" max="5000" step="50" value="1000"></label>
+        <label>Hora del día <output></output><input type="range" id="hora" min="0" max="24" step="0.25" value="23"></label>
+        <label>Nafta <output></output><input type="range" id="nafta" min="0" max="100" value="100"></label>
+        <label>Dial de la radio <output></output><input type="range" id="dial" min="88" max="108" step="0.1" value="105.1"></label>
+      </fieldset>
+      <fieldset class="eventos"><legend>Eventos</legend>
+        <button type="button" data-mantener="acelerar">Acelerar</button>
+        <button type="button" data-mantener="vacio">Punto muerto</button>
+        <button type="button" data-mantener="derrape">Derrapar</button>
+        <button type="button" data-mantener="bocina">Bocina</button>
+        <button type="button" data-evento="tren">Tren</button>
+        <button type="button" data-evento="obra">Obra</button>
+        <button type="button" data-evento="boliche">Boliche</button>
+        <button type="button" data-evento="rio">Río</button>
+        <button type="button" data-evento="radio">Radio</button>
+        <button type="button" id="cobrar">Cobrar el viaje</button>
+      </fieldset>
+    </div>
+    <p class="nota">Recreación en el navegador de la sesión de Soundcaster, con los sonidos, curvas y transiciones del proyecto de Wwise.</p>
+  </section>
+
+  <section>
+    <h2>Comportamiento del sistema</h2>
+    <dl>
+      <dt>Motor</dt><dd>Una misma grabación en dos capas, motor y escape, con pitch y volumen según las RPM. Una curva de pitch sobre la velocidad reproduce cinco marchas, con cambios a 10, 25, 45 y 70 km/h</dd>
+      <dt>Derrape</dt><dd>Una grabación inicial con pitch aleatorio y después dos que se alternan con fundido cruzado, mientras dura la maniobra</dd>
+      <dt>Tráfico</dt><dd>Tres densidades según la hora: leve de noche, media de día y pesada cuando llueve de día. Cada una encadena grabaciones al azar, con fundidos de 10 s</dd>
+      <dt>Campo</dt><dd>Pájaros de día y grillos de noche, con curvas sobre la hora. El paso entre ciudad y campo dura 10 s</dd>
+      <dt>Lluvia</dt><dd>Entra y sale en 10 s y alterna al azar entre cuatro grabaciones. Al llover se detienen la obra y los pájaros</dd>
+      <dt>Zonas puntuales</dt><dd>Boliche de 22 a 5 h, obra de 9 a 16 h, tren de 5 a 22 h y río en el campo</dd>
+      <dt>Cámara</dt><dd>En la vista interior, un pasabajos por capa, más marcado en el tráfico que en el resto</dd>
+      <dt>Nafta</dt><dd>Por debajo del 30 %, una alerta cada 30 s que sube de volumen a medida que baja el tanque. Por debajo del 10 % se repite cada 2 s. En cero, el motor se apaga</dd>
+      <dt>Radio</dt><dd>El dial elige entre tres emisoras, y cada una tiene su identificación y sus temas para la mañana, la tarde y la noche</dd>
+      <dt>Cobro</dt><dd>La cantidad de monedas depende de los pasajeros y de la tarifa, diurna o nocturna</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Sesión original en Wwise</h2>
+    <video id="video" controls preload="metadata" playsinline poster="../img/juego-taxi-poster.webp" src="../img/juego-taxi-sesion.mp4"></video>
+    <div class="capitulos" role="group" aria-label="Ir a un momento del video">
+      <button type="button" data-seg="3">Motor</button><button type="button" data-seg="81">Aceleración</button><button type="button" data-seg="137">Derrape</button><button type="button" data-seg="200">Bocina</button><button type="button" data-seg="212">Boliche</button><button type="button" data-seg="254">Lluvia</button><button type="button" data-seg="305">Tráfico</button><button type="button" data-seg="358">Obra</button><button type="button" data-seg="418">Tren</button><button type="button" data-seg="448">Campo</button><button type="button" data-seg="515">Cámara interior</button><button type="button" data-seg="591">Nafta</button><button type="button" data-seg="644">Radio</button>
+    </div>
+    <p>Proyecto grupal realizado en Wwise.</p>
+    <details class="creditos">
+      <summary>Créditos de sonido</summary>
+      <ul>
+        <li>Tráfico: grabaciones propias</li>
+        <li><a href="https://freesound.org/s/400991/">Construction, Jackhammer Excavator, A</a>, de InspectorJ. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+        <li><a href="https://freesound.org/s/53380/">meadow ambience</a>, de eric5335. <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a></li>
+        <li><a href="https://freesound.org/s/607317/">Night Club Live Concert</a>, de szegvari. CC0</li>
+        <li><a href="https://freesound.org/s/243459/">birds</a>, de julien-nicolas</li>
+      </ul>
+      <p>Fragmentos recortados y comprimidos para la web.</p>
+      <p>La radio usa fragmentos de unos 10 s, con fines académicos y sin uso comercial: Hotel California, Losing My Religion, Sultans of Swing, Wonderwall, Cuando pase el temblor, El león, Sé que vos me amás, Yo caníbal, Amores como el nuestro, La ventanita, Nunca me faltes y Una cerveza. Los derechos pertenecen a sus autores e intérpretes.</p>
+    </details>
+  </section>
+</div>
+
+<style>
+  .ficha:has(.taxi) { grid-template-columns: minmax(0, 1fr); }
+  .ficha:has(.taxi) > .foto { display: none; }
+  .taxi { display: grid; gap: clamp(44px, 6vw, 72px); margin-top: 26px; }
+  .taxi h2 { margin-bottom: 20px; }
+  .sesion { background: #1f272b; color: #eef1f4; }
+  #escena { width: 100%; height: clamp(170px, 27vw, 330px); }
+  #ciudad, #campo, #cabina, #gotas { transition: opacity 1.2s; }
+  .taxi .arranque { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 20px 24px 4px; }
+  .taxi .arranque p { margin: 0; }
+  .taxi button { font: inherit; cursor: pointer; }
+  .taxi .boton { border: 0; font-weight: 700; }
+  .controles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 40px; padding: 18px 24px; }
+  .controles fieldset { border: 0; margin: 0; padding: 0; }
+  .controles legend { font-weight: 700; color: #b3cbd1; margin-bottom: 10px; padding: 0; }
+  .opcion { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; margin-bottom: 10px; }
+  .controles button { min-height: 44px; padding: 6px 8px; border: 1px solid #64767e; background: none; color: inherit; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .controles button:hover { background: #2f3b41; }
+  .controles button[aria-pressed="true"], .controles button.suena { background: #bf4d33; border-color: #bf4d33; color: #fff; }
+  .controles button:disabled { opacity: .38; cursor: not-allowed; }
+  .controles label { display: grid; grid-template-columns: 1fr auto; margin-bottom: 4px; }
+  .controles input { grid-column: 1 / -1; width: 100%; height: 30px; margin: 0; accent-color: #d9694e; }
+  .controles output { font-variant-numeric: tabular-nums; }
+  .eventos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: start; }
+  .eventos legend { float: left; grid-column: 1 / -1; margin-bottom: 0; }
+  .sesion .nota { padding: 0 24px 12px; font-size: 15px; color: #b3cbd1; }
+  .sesion .falta { margin: 0 24px 24px; background: #48565d; color: #eef1f4; }
+  .taxi dl { display: grid; grid-template-columns: max-content 1fr; gap: 12px 32px; margin: 0; }
+  .taxi dt { font-weight: 700; color: var(--suave); }
+  .taxi dd { margin: 0; max-width: 66ch; }
+  .taxi video { width: 100%; max-width: 960px; display: block; background: #1f272b; aspect-ratio: 1366 / 768; }
+  .taxi .boton.borde { color: #eef1f4; border: 2px solid #64767e; }
+  .creditos summary { cursor: pointer; padding: 10px 0; font-weight: 700; }
+  .creditos ul { margin: 0 0 12px; padding-left: 20px; }
+  .capitulos { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 22px; }
+  .capitulos button { min-height: 44px; padding: 6px 14px; border: 1px solid currentColor; background: none; color: inherit; }
+  .capitulos button:hover { background: var(--panel); }
+  @media (max-width: 900px) { .controles { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .taxi dl { grid-template-columns: 1fr; gap: 2px; } .taxi dd { margin-bottom: 12px; } }
+</style>
+
+<script>
+(() => {
+  const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)];
+
+  // ================= ESTADO: lo mismo que se ve en Soundcaster
+  const estado = {
+    zona: "ciudad", camara: "exterior", lluvia: "no", pasaje: "uno",   // States y Switches
+    velocidad: 0, rpm: 1000, hora: 23, nafta: 100, dial: 105.1,        // Game Parameters (RTPC)
+    motor: false, acelerar: false, vacio: false, derrape: false, bocina: false,   // eventos
+    obra: false, boliche: false, rio: false, radio: false, tren: false,
+  };
+  // Transiciones graduales: van de 0 a 1 en los segundos que dura cada una en Wwise
+  const suave = { campo: 0, lluvia: 0, interior: 0 }, DURA = { campo: 10, lluvia: 10, interior: .2 };
+
+  // ================= CURVAS DEL PROYECTO DE WWISE: pares [parámetro, valor]
+  const NO = -200;   // -200 dB = silencio
+  const C = {
+    pitchMarchas: [[0, -662], [10, 500], [10.001, 65], [25, 670], [25.001, 170], [45, 800], [45.001, 400], [70, 1000], [70.001, 600], [120, 1800]],   // cents según la velocidad
+    pitchMotor: [[1000, -662], [5000, 1474]], pitchEscape: [[1000, 0], [5000, 1000]], volEscape: [[1000, NO], [5000, 3.93]], hpfMotor: [[1000, 21], [5000, 0]],
+    leve: [[0, 0], [6, 0], [7.01, -100], [18.999, NO], [20.039, 0], [24, 0]],
+    medio: [[0, NO], [5.714, -12.46], [6.39, .92], [18.649, .27], [19.948, NO], [24, NO]],
+    pesado: [[0, NO], [4.831, NO], [6.182, -.16], [18.025, .13], [19.429, -16.26], [24, NO]],
+    pajaros: [[0, NO], [4.864, NO], [7.561, 2.1], [15.034, -1.53], [20.001, NO], [24, NO]],
+    grillos: [[0, 0], [3.645, -.66], [4.824, NO], [19.909, NO], [20.544, -1.6], [24, 0]],
+    alerta: [[10.138, -5.82], [30.02, -12.59]], alertaFinal: [[0, .18], [10.039, -6.38]],
+  };
+  const amp = (db) => (db <= -100 ? 0 : 10 ** (db / 20));
+  function curva(p, x, f = (v) => v) {   // con f = amp, los volúmenes se interpolan en amplitud
+    if (x <= p[0][0]) return f(p[0][1]);
+    for (let i = 1; i < p.length; i++) if (x <= p[i][0]) { const [a, va] = p[i - 1], [b, vb] = p[i]; return f(va) + (f(vb) - f(va)) * (x - a) / (b - a); }
+    return f(p[p.length - 1][1]);
+  }
+  // Filtros de Wwise (0 a 100) pasados a Hz. Es una aproximación.
+  const lpf = (v) => Math.max(20, 20000 * 2 ** (-v / 10)), hpf = (v) => 20 * 2 ** (v / 10);
+
+  // Horario, lugar y clima en que suena cada evento
+  function disponible(ev, e = estado) {
+    if (ev === "obra") return e.zona === "ciudad" && e.hora >= 9 && e.hora < 16 && e.lluvia === "no";
+    if (ev === "boliche") return e.zona === "ciudad" && (e.hora >= 22.17 || e.hora <= 5);
+    if (ev === "rio") return e.zona === "campo";
+    if (ev === "tren") return e.hora >= 5 && e.hora <= 22;
+    return true;
+  }
+
+  // Amplitud de cada capa. Los dB son los del proyecto.
+  function niveles(e = estado, s = suave) {
+    const ciudad = 1 - s.campo, campo = s.campo, on = (ev) => (e[ev] && disponible(ev, e) ? 1 : 0), motor = e.motor && e.nafta > 0 ? amp(-4) : 0;
+    return {
+      motor, escape: motor * curva(C.volEscape, e.rpm, amp),
+      derrape: e.derrape ? amp(-17) : 0, bocina: e.bocina ? amp(-9) : 0,
+      leve: ciudad * amp(-23) * curva(C.leve, e.hora, amp),
+      medio: ciudad * amp(-20.5) * curva(C.medio, e.hora, amp),
+      pesado: ciudad * amp(-17 - 108 * (1 - s.lluvia)) * curva(C.pesado, e.hora, amp),
+      noche: campo * amp(-7 * s.interior),
+      pajaros: campo * amp(-12 - 108 * s.lluvia) * curva(C.pajaros, e.hora, amp),
+      grillos: campo * amp(-20) * curva(C.grillos, e.hora, amp),
+      lluvia: s.lluvia * amp(-23),
+      obra: on("obra") * amp(-10), boliche: on("boliche") * amp(-12), rio: on("rio") * campo, tren: on("tren") * amp(-10),
+      radio: on("radio"),
+    };
+  }
+
+  // Alerta de nafta: cada cuántos segundos y con qué amplitud (null = no suena)
+  function alerta(n) {
+    if (n >= 30 || n <= 0) return null;
+    return n > 10 ? { cada: 31, vol: curva(C.alerta, n, amp) } : { cada: 2, vol: amp(-7) * curva(C.alertaFinal, n, amp) };
+  }
+  const emisora = (f) => (f < 98.3 ? "Bailable" : f < 103.64 ? "Mega" : "Aspen");
+
+  // Franja horaria de cada emisora: m = mañana, t = tarde, n = noche
+  const FRANJAS = { Aspen: [6, 13, 20], Mega: [7, 13.2, 20.17], Bailable: [8.07, 15, 20.04] };
+  const franja = (em, h) => { const [m, t, n] = FRANJAS[em]; return h < m || h >= n ? "n" : h < t ? "m" : "t"; };
+
+  // ================= ARCHIVOS DE SONIDO
+  const ARCHIVOS = {
+    "radio-aspen-m0": "../img/juego-taxi-radio-aspen-m0.m4a", "radio-aspen-m1": "../img/juego-taxi-radio-aspen-m1.m4a", "radio-aspen-m2": "../img/juego-taxi-radio-aspen-m2.m4a", "radio-aspen-m3": "../img/juego-taxi-radio-aspen-m3.m4a", "radio-aspen-m4": "../img/juego-taxi-radio-aspen-m4.m4a",
+    "radio-aspen-t0": "../img/juego-taxi-radio-aspen-t0.m4a", "radio-aspen-t1": "../img/juego-taxi-radio-aspen-t1.m4a", "radio-aspen-t2": "../img/juego-taxi-radio-aspen-t2.m4a", "radio-aspen-t3": "../img/juego-taxi-radio-aspen-t3.m4a", "radio-aspen-t4": "../img/juego-taxi-radio-aspen-t4.m4a",
+    "radio-aspen-n0": "../img/juego-taxi-radio-aspen-n0.m4a", "radio-aspen-n1": "../img/juego-taxi-radio-aspen-n1.m4a", "radio-aspen-n2": "../img/juego-taxi-radio-aspen-n2.m4a", "radio-aspen-n3": "../img/juego-taxi-radio-aspen-n3.m4a", "radio-aspen-n4": "../img/juego-taxi-radio-aspen-n4.m4a",
+    "radio-mega-m0": "../img/juego-taxi-radio-mega-m0.m4a", "radio-mega-m1": "../img/juego-taxi-radio-mega-m1.m4a", "radio-mega-m2": "../img/juego-taxi-radio-mega-m2.m4a", "radio-mega-m3": "../img/juego-taxi-radio-mega-m3.m4a", "radio-mega-m4": "../img/juego-taxi-radio-mega-m4.m4a",
+    "radio-mega-t0": "../img/juego-taxi-radio-mega-t0.m4a", "radio-mega-t1": "../img/juego-taxi-radio-mega-t1.m4a", "radio-mega-t2": "../img/juego-taxi-radio-mega-t2.m4a", "radio-mega-t3": "../img/juego-taxi-radio-mega-t3.m4a", "radio-mega-t4": "../img/juego-taxi-radio-mega-t4.m4a",
+    "radio-mega-n0": "../img/juego-taxi-radio-mega-n0.m4a", "radio-mega-n1": "../img/juego-taxi-radio-mega-n1.m4a", "radio-mega-n2": "../img/juego-taxi-radio-mega-n2.m4a", "radio-mega-n3": "../img/juego-taxi-radio-mega-n3.m4a", "radio-mega-n4": "../img/juego-taxi-radio-mega-n4.m4a",
+    "radio-bailable-m0": "../img/juego-taxi-radio-bailable-m0.m4a", "radio-bailable-m1": "../img/juego-taxi-radio-bailable-m1.m4a", "radio-bailable-m2": "../img/juego-taxi-radio-bailable-m2.m4a", "radio-bailable-m3": "../img/juego-taxi-radio-bailable-m3.m4a", "radio-bailable-m4": "../img/juego-taxi-radio-bailable-m4.m4a",
+    "radio-bailable-t0": "../img/juego-taxi-radio-bailable-t0.m4a", "radio-bailable-t1": "../img/juego-taxi-radio-bailable-t1.m4a", "radio-bailable-t2": "../img/juego-taxi-radio-bailable-t2.m4a", "radio-bailable-t3": "../img/juego-taxi-radio-bailable-t3.m4a", "radio-bailable-t4": "../img/juego-taxi-radio-bailable-t4.m4a",
+    "radio-bailable-n0": "../img/juego-taxi-radio-bailable-n0.m4a", "radio-bailable-n1": "../img/juego-taxi-radio-bailable-n1.m4a", "radio-bailable-n2": "../img/juego-taxi-radio-bailable-n2.m4a", "radio-bailable-n3": "../img/juego-taxi-radio-bailable-n3.m4a", "radio-bailable-n4": "../img/juego-taxi-radio-bailable-n4.m4a",
+    motor: "../img/juego-taxi-motor.m4a", bocina: "../img/juego-taxi-bocina.m4a", alerta: "../img/juego-taxi-alerta.m4a", apagado: "../img/juego-taxi-apagado.m4a",
+    derrape1: "../img/juego-taxi-derrape1.m4a", derrape2: "../img/juego-taxi-derrape2.m4a", derrape3: "../img/juego-taxi-derrape3.m4a",
+    leve1: "../img/juego-taxi-trafico-leve1.m4a", leve2: "../img/juego-taxi-trafico-leve2.m4a", leve3: "../img/juego-taxi-trafico-leve3.m4a", leve4: "../img/juego-taxi-trafico-leve4.m4a",
+    medio1: "../img/juego-taxi-trafico-medio1.m4a", medio2: "../img/juego-taxi-trafico-medio2.m4a",
+    pesado1: "../img/juego-taxi-trafico-pesado1.m4a", pesado2: "../img/juego-taxi-trafico-pesado2.m4a", pesado3: "../img/juego-taxi-trafico-pesado3.m4a", pesado4: "../img/juego-taxi-trafico-pesado4.m4a",
+    lluvia1: "../img/juego-taxi-lluvia1.m4a", lluvia2: "../img/juego-taxi-lluvia2.m4a", lluvia3: "../img/juego-taxi-lluvia3.m4a", lluvia4: "../img/juego-taxi-lluvia4.m4a",
+    pajaros: "../img/juego-taxi-pajaros.m4a", grillos: "../img/juego-taxi-grillos.m4a", noche: "../img/juego-taxi-noche.m4a", rio: "../img/juego-taxi-rio.m4a",
+    boliche: "../img/juego-taxi-boliche.m4a", obra: "../img/juego-taxi-obra.m4a", tren: "../img/juego-taxi-tren.m4a",
+    pocas: "../img/juego-taxi-monedas-pocas.m4a", medias: "../img/juego-taxi-monedas-medias.m4a", muchas: "../img/juego-taxi-monedas-muchas.m4a",
+  };
+  // Capas que encadenan grabaciones con fundido cruzado. clips: [archivo, dB, variación de pitch en cents]
+  const CAPAS = {
+    leve: { clips: [["leve1", 0, 500], ["leve2", 0, 500], ["leve3", 0, 500], ["leve4", 0, 500]], cruce: 10, lp: [0, 69] },
+    medio: { clips: [["medio1", 0, 300], ["medio2", 0, 300]], cruce: 10, lp: [0, 66] },
+    pesado: { clips: [["pesado1", 0], ["pesado2", 0], ["pesado3", 0], ["pesado4", -3]], cruce: 10, lp: [0, 66] },
+    lluvia: { clips: [["lluvia1", 0], ["lluvia2", 0], ["lluvia3", 0], ["lluvia4", 0]], cruce: 10, lp: [0, 40] },
+    noche: { clips: [["noche", 0]], cruce: 4, lp: [0, 24] }, pajaros: { clips: [["pajaros", 0]], cruce: 4, lp: [0, 24] }, grillos: { clips: [["grillos", 0]], cruce: 4, lp: [0, 24] },
+    rio: { clips: [["rio", 0]], cruce: 3, lp: [0, 24] }, boliche: { clips: [["boliche", 0]], cruce: 3, lp: [32, 24] }, obra: { clips: [["obra", 0, 500]], cruce: .5, lp: [16, 24] },
+    tren: { clips: [["tren", 0]], unaVez: true, lp: [0, 24] },
+    derrape: { clips: [["derrape1", 0, 270], ["derrape2", 0], ["derrape3", 4]], cruce: .3, enOrden: true, lp: [0, 40], hp: 37 },   // el primero suena solo al empezar
+  };
+  // ================= MOTOR DE SONIDO
+  let ac, maestro, callado = false;
+  const capas = {}, sonidos = {};
+  const gan = (v, a) => { const g = ac.createGain(); g.gain.value = v; g.connect(a); return g; };
+  const fil = (tipo, f, a) => { const b = ac.createBiquadFilter(); b.type = tipo; b.frequency.value = f; b.Q.value = 0; b.connect(a); return b; };
+  function cargar(n) {   // baja cada archivo recién cuando hace falta
+    const s = sonidos[n] ??= {};
+    s.pedido ??= fetch(ARCHIVOS[n]).then((r) => r.arrayBuffer()).then((d) => ac.decodeAudioData(d)).then((b) => s.audio = b).catch(() => { setTimeout(() => s.pedido = undefined, 3000); });
+    return s.audio;
+  }
+  function tocar(n, destino, { t = ac.currentTime, db = 0, cents = 0, bucle } = {}) {
+    const s = ac.createBufferSource(); s.buffer = sonidos[n].audio; s.playbackRate.value = 2 ** (cents / 1200);
+    if (bucle) { s.loop = true; s.loopStart = .2; s.loopEnd = .2 + bucle; }
+    s.connect(gan(amp(db), destino)); s.start(t, bucle ? .2 : 0); return s;
+  }
+  const SUBE = Float32Array.from({ length: 33 }, (_, i) => Math.sin(i / 32 * Math.PI / 2)), BAJA = SUBE.slice().reverse();
+
+  function prepararAudio() {
+    callado = false;
+    if (ac) { ac.resume(); return; }
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    const limite = ac.createDynamicsCompressor(); limite.threshold.value = -6; limite.ratio.value = 12; limite.connect(ac.destination);
+    maestro = gan(2.2, limite);
+    for (const [n, c] of Object.entries({ ...CAPAS, motor: { lp: [0, 40], hp: 21 }, escape: { lp: [79, 40] }, bocina: { lp: [0, 40] }, radio: { lp: [0, 0] } })) {
+      const vol = gan(0, maestro), lp = fil("lowpass", lpf(c.lp[0]), vol);
+      capas[n] = { ...c, vol, filtro: lp, pasaaltos: c.hp && fil("highpass", hpf(c.hp), lp), sonando: [], vez: 0 };
+      capas[n].entrada = capas[n].pasaaltos || lp;
+    }
+    ["motor", "bocina", "derrape1", "derrape2", "derrape3", "alerta", "apagado", "pocas", "medias", "muchas"].forEach(cargar);
+  }
+
+  // Encadena los clips de una capa mientras se la escucha; cuando deja de oírse, la corta
+  function encadenar(c, t, suena) {
+    if (!suena) {
+      if (c.sonando.length && t > c.hasta) { c.sonando.forEach((s) => s.stop()); c.sonando = []; }
+      if (!c.sonando.length) { c.sig = c.elegido = undefined; c.vez = 0; }
+      return;
+    }
+    c.hasta = t + (c.cruce < 1 ? .25 : 1);
+    if (c.sig !== undefined && t < c.sig - .12) return;
+    if (c.unaVez && c.vez) return;
+    if (c.elegido === undefined) {   // cuál sigue: en orden, o al azar sin repetir el último
+      let i = c.enOrden ? (c.vez < 3 ? c.vez : 1 + (c.vez - 1) % 2) : Math.floor(Math.random() * c.clips.length);
+      if (!c.enOrden && c.clips.length > 1 && i === c.ultimo) i = (i + 1) % c.clips.length;
+      c.elegido = i;
+    }
+    const [n, d, r = 0] = c.clips[c.elegido];
+    if (!cargar(n)) return;   // todavía se está descargando
+    c.ultimo = c.elegido; c.elegido = undefined;
+    const env = gan(1, c.entrada), cents = (Math.random() * 2 - 1) * r, ini = Math.max(t, c.sig ?? t);
+    const s = tocar(n, env, { t: ini, db: d, cents }), dura = s.buffer.duration / s.playbackRate.value, x = Math.min(c.cruce ?? 0, dura / 2.1);
+    if (x) { if (c.vez) env.gain.setValueCurveAtTime(SUBE, ini, x * .98); env.gain.setValueCurveAtTime(BAJA, ini + dura - x, x * .98); }
+    c.sig = ini + dura - x; c.vez++; c.sonando.push(s);
+    s.onended = () => { c.sonando = c.sonando.filter((o) => o !== s); env.disconnect(); if (c.unaVez) { estado.tren = false; mostrar(); } };
+  }
+
+  // Radio: emisora según el dial, programación según la hora. Cada tema es un fragmento de unos 10 s.
+  // El 0 es la identificación de la emisora, que pesa 100 en el sorteo; las cuatro canciones pesan 25.
+  const aire = { clave: null, sig: 0, quedan: [] };
+  function sintonizar(t) {
+    const em = emisora(estado.dial), clave = estado.radio ? `${em.toLowerCase()}-${franja(em, estado.hora)}` : null;
+    if (clave !== aire.clave) { (aire.sonando || []).forEach((s) => s.stop()); Object.assign(aire, { clave, sonando: [], sig: t, quedan: [0, 1, 2, 3, 4], toca: undefined }); }
+    if (!clave || t < aire.sig - .12) return;
+    if (aire.toca === undefined) {   // sortea entre los que todavía no sonaron, para no repetir
+      if (!aire.quedan.length) aire.quedan = [0, 1, 2, 3, 4].filter((i) => i !== aire.ultimo);
+      let x = Math.random() * aire.quedan.reduce((suma, i) => suma + (i ? 25 : 100), 0);
+      aire.toca = aire.quedan.find((i) => (x -= i ? 25 : 100) < 0) ?? aire.quedan[0];
+      aire.quedan = aire.quedan.filter((i) => i !== aire.toca);
+    }
+    const n = `radio-${clave}${aire.toca}`;
+    if (!cargar(n)) return;
+    const ini = Math.max(t, aire.sig), s = tocar(n, capas.radio.entrada, { t: ini });
+    aire.sonando = [...aire.sonando.slice(-1), s]; aire.sig = ini + s.buffer.duration; aire.ultimo = aire.toca; aire.toca = undefined;
+  }
+
+  let sigAlerta = 0;
+  function actualizarAudio(dt) {
+    if (!ac || ac.state !== "running") return;
+    const meta = { campo: estado.zona === "campo", lluvia: estado.lluvia === "si", interior: estado.camara === "interior" };
+    for (const k in suave) suave[k] = Math.max(0, Math.min(1, suave[k] + (meta[k] ? 1 : -1) * dt / DURA[k]));
+    const t = ac.currentTime, n = niveles(), ir = (p, v, s = .03) => p.setTargetAtTime(v, t, s);
+    for (const k in n) { const c = capas[k]; ir(c.vol.gain, n[k], k === "bocina" ? .008 : .03); ir(c.filtro.frequency, lpf(c.lp[0] + c.lp[1] * suave.interior)); if (c.clips) encadenar(c, t, n[k] > .0005); }
+
+    // Motor: la misma grabación dos veces, como motor y como escape, con el pitch de cada curva
+    if (!capas.motor.fuente && cargar("motor")) for (const k of ["motor", "escape"]) capas[k].fuente = tocar("motor", capas[k].entrada, { bucle: 7.033221 });
+    if (capas.motor.fuente) {
+      const marcha = curva(C.pitchMarchas, estado.velocidad);
+      ir(capas.motor.fuente.playbackRate, 2 ** ((marcha + curva(C.pitchMotor, estado.rpm)) / 1200), .02);
+      ir(capas.escape.fuente.playbackRate, 2 ** ((marcha - 300 + curva(C.pitchEscape, estado.rpm)) / 1200), .02);
+      ir(capas.motor.pasaaltos.frequency, hpf(curva(C.hpfMotor, estado.rpm)));
+    }
+    if (!capas.bocina.fuente && cargar("bocina")) capas.bocina.fuente = tocar("bocina", capas.bocina.entrada, { bucle: 1.076222 });
+
+    sintonizar(t);
+    const a = estado.motor && alerta(estado.nafta);
+    if (!a) sigAlerta = 0;
+    else { sigAlerta = Math.min(sigAlerta, t + a.cada); if (t >= sigAlerta && cargar("alerta")) { tocar("alerta", maestro, { db: 20 * Math.log10(a.vol) }); sigAlerta = t + a.cada; } }
+  }
+
+  // ================= DIBUJO
+  const NS = "http://www.w3.org/2000/svg", rects = [];
+  const crear = (tag, attrs, padre) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); padre.append(el); return el; };
+  for (let i = 0, x = -10; x < 900; i++) {
+    const w = 50 + (i * 37) % 45, h = 70 + (i * 53) % 95;
+    crear("rect", { x, y: 210 - h, width: w, height: h, class: "edificio" }, $("#ciudad"));
+    for (let y = 222 - h; y < 196; y += 20) for (let v = x + 9; v < x + w - 9; v += 15) if ((v * 7 + y * 3) % 5 < 2) rects.push(crear("rect", { x: v, y, width: 6, height: 9 }, $("#ciudad")));
+    x += w + 6;
+  }
+  for (let i = 0; i < 70; i++) { const x = (i * 137) % 920, y = (i * 71) % 250; crear("line", { x1: x, y1: y, x2: x - 5, y2: y + 17 }, $("#gotas")); }
+  const mezclar = (a, b, k) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k))})`;
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let avance = 0;
+  function dibujar(dt) {
+    const dia = Math.max(0, Math.min(1, (estado.hora < 13 ? estado.hora - 5 : 20.5 - estado.hora) / 1.5)), h = estado.hora, sol = h > 6 && h < 20;
+    $("#cielo").setAttribute("fill", mezclar([23, 50, 59], [158, 190, 198], dia));
+    const k = sol ? (h - 6) / 14 : ((h + 4) % 24) / 10;
+    $("#astro").setAttribute("cx", 60 + 780 * k); $("#astro").setAttribute("cy", 120 - 85 * Math.sin(Math.PI * k)); $("#astro").setAttribute("fill", sol ? "#fbeee0" : "#f4f6f8");
+    $$("#ciudad .edificio").forEach((r) => r.setAttribute("fill", mezclar([37, 43, 52], [88, 112, 121], dia)));
+    rects.forEach((r) => r.setAttribute("fill", mezclar([198, 207, 211], [122, 148, 156], dia)));
+    $("#campo").setAttribute("fill", mezclar([29, 52, 50], [84, 118, 110], dia));
+    $("#ciudad").style.opacity = estado.zona === "ciudad" ? 1 : 0; $("#campo").style.opacity = estado.zona === "campo" ? 1 : 0;
+    $("#gotas").style.opacity = estado.lluvia === "si" ? .7 : 0; $("#cabina").style.opacity = estado.camara === "interior" ? 1 : 0;
+    $("#auto").style.opacity = estado.camara === "interior" ? 0 : 1;
+    if (quieto) return;
+    avance += estado.velocidad * dt * 6;
+    $("#linea").setAttribute("stroke-dashoffset", avance % 60);
+    $$(".rueda path").forEach((p) => p.setAttribute("transform", `rotate(${(avance * 3) % 360})`));
+    $("#auto").setAttribute("transform", `translate(390 ${150 + (estado.motor ? Math.sin(performance.now() / 45) * .5 : 0)}) rotate(${estado.derrape ? -4 : 0} 75 60)`);
+    $("#gotas").setAttribute("transform", `translate(0 ${(performance.now() / 4) % 17})`);
+  }
+
+
+  // ================= CONTROLES
+  const TEXTO = { velocidad: (v) => `${Math.round(v)} km/h`, rpm: (v) => Math.round(v), hora: (v) => `${String(Math.floor(v) % 24).padStart(2, 0)}:${String(Math.round(v % 1 * 60)).padStart(2, 0)}`, nafta: (v) => `${Math.round(v)} %`, dial: (v) => `${emisora(v)} ${v.toFixed(1)}` };
+  const CUANDO = { obra: "En la ciudad, de 9 a 16 h y sin lluvia", boliche: "En la ciudad, de 22 a 5 h", rio: "En el campo", tren: "De 5 a 22 h" };
+  function mostrar() {
+    for (const p in TEXTO) { const i = $("#" + p); if (document.activeElement !== i || p === "rpm" || p === "velocidad") i.value = estado[p]; i.previousElementSibling.textContent = TEXTO[p](estado[p]); }
+    $$("[data-estado]").forEach((b) => b.setAttribute("aria-pressed", estado[b.dataset.estado] === b.dataset.valor));
+    $$("[data-evento]").forEach((b) => { const ev = b.dataset.evento; b.disabled = !disponible(ev); if (b.disabled) estado[ev] = false; b.title = CUANDO[ev] || ""; b.setAttribute("aria-pressed", estado[ev]); });
+    $$("[data-mantener]").forEach((b) => b.classList.toggle("suena", estado[b.dataset.mantener]));
+    $("#motor").setAttribute("aria-pressed", estado.motor); $("#motor").textContent = estado.motor ? "Apagar el motor" : "Encender el motor";
+    const a = estado.motor && alerta(estado.nafta);
+    const texto = estado.nafta <= 0 ? "Sin nafta: el motor se apagó." : a ? `Alerta de nafta cada ${a.cada} s.` : estado.motor ? "Mantené apretado Acelerar, Derrapar o Bocina." : "Con auriculares se aprecia mejor.";
+    if ($("#lectura").textContent !== texto) $("#lectura").textContent = texto;
+  }
+  const quieta = () => Object.assign(estado, { motor: false, velocidad: 0, rpm: 1000, acelerar: false, vacio: false });
+
+  $("#motor").onclick = () => { prepararAudio(); if (estado.motor) quieta(); else { estado.motor = true; if (estado.nafta <= 0) estado.nafta = 100; } mostrar(); };
+  $("#detener").onclick = () => { quieta(); Object.assign(estado, { obra: false, boliche: false, rio: false, radio: false, tren: false }); callado = true; if (ac) ac.suspend(); mostrar(); };
+  $$("[data-estado]").forEach((b) => b.onclick = () => { prepararAudio(); estado[b.dataset.estado] = b.dataset.valor; mostrar(); });
+  $$("[data-evento]").forEach((b) => b.onclick = () => { prepararAudio(); const ev = b.dataset.evento; estado[ev] = !estado[ev]; mostrar(); });
+  // Cobro del viaje: la cantidad de monedas depende del pasaje y de la tarifa, diurna (6 a 20 h) o nocturna
+  const monedas = (e = estado) => { const dia = e.hora > 0 && e.hora >= 6 && e.hora <= 20; return e.pasaje === "uno" ? (dia ? ["pocas", 0, -150] : ["medias", 0, 0]) : dia ? ["medias", 0, 0] : ["muchas", -3, 0]; };
+  $("#cobrar").onclick = () => { prepararAudio(); const [n, db, cents] = monedas(); const ya = () => cargar(n) && tocar(n, maestro, { db, cents }); if (!ya()) sonidos[n].pedido.then(ya); };
+  $$("[data-mantener]").forEach((b) => {
+    const ev = b.dataset.mantener;
+    const si = () => { if (estado[ev]) return; prepararAudio(); estado[ev] = true; if ((ev === "acelerar" || ev === "vacio") && estado.nafta > 0) estado.motor = true; mostrar(); };
+    const no = () => { if (estado[ev]) { estado[ev] = false; mostrar(); } };
+    b.onpointerdown = (e) => { b.setPointerCapture(e.pointerId); si(); };
+    b.onpointerup = b.onpointercancel = b.onlostpointercapture = b.onblur = no;
+    b.onkeydown = (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); si(); } };
+    b.onkeyup = no; b.oncontextmenu = (e) => e.preventDefault();
+  });
+  // Rampas de los eventos: acelerar y desacelerar tardan 10 s desde donde estén; en punto muerto, 0,5 s
+  const rampa = { velocidad: null, rpm: null };
+  const mover = (p, a, dura) => { rampa[p] = { de: estado[p], a, dura, ini: performance.now() }; };
+  for (const p in TEXTO) $("#" + p).oninput = (e) => {
+    estado[p] = +e.target.value; if (p in rampa) rampa[p] = null;
+    if (p === "nafta" && estado.nafta <= 0 && estado.motor) { quieta(); if (ac && cargar("apagado")) tocar("apagado", maestro, { db: -7 }); }
+    mostrar();
+  };
+
+  // ================= VEINTE VECES POR SEGUNDO: mover el auto y el sonido
+  let antes = performance.now(), iba = false, vacio = false;
+  setInterval(() => {
+    const ahora = performance.now(), dt = Math.min(.2, (ahora - antes) / 1000); antes = ahora;
+    if (!estado.motor) rampa.velocidad = rampa.rpm = null;
+    else {
+      if (estado.acelerar !== iba) mover("velocidad", estado.acelerar ? 120 : 0, 10);
+      if (estado.vacio !== vacio) mover("rpm", estado.vacio ? 5000 : 1000, .5);
+      let cambio = false;
+      for (const p in rampa) if (rampa[p]) { const r = rampa[p], k = Math.min(1, (ahora - r.ini) / 1000 / r.dura); estado[p] = r.de + (r.a - r.de) * k; if (k === 1) rampa[p] = null; cambio = true; }
+      if (cambio) mostrar();
+    }
+    iba = estado.acelerar; vacio = estado.vacio;
+    actualizarAudio(dt);
+  }, 50);
+  let ultimo = 0;
+  (function cuadro(t) { dibujar(Math.min(.1, (t - ultimo) / 1000)); ultimo = t; requestAnimationFrame(cuadro); })(0);
+  document.addEventListener("visibilitychange", () => { if (ac && document.hidden) ac.suspend(); else if (ac && !callado) ac.resume(); });
+
+  // Botones del video
+  $$("[data-seg]").forEach((b) => b.onclick = () => { const v = $("#video"); callado = true; if (ac) ac.suspend(); v.currentTime = +b.dataset.seg; v.play(); });
+  mostrar();
+  if (location.hash === "#prueba") window.prueba = { estado, suave, niveles, alerta, curva, C, disponible, emisora, franja, aire, monedas, capas, sonidos };
+})();
+</script>
+
       </div>
     </article>
     <nav class="seguir">
       <a href="../index.html#proyectos">Todos los proyectos</a>
-      <a href="mixer.html">Siguiente: Mixer de 3 canales</a>
+      <a href="efecto-gibbs.html">Siguiente: Efecto de Gibbs</a>
     </nav>
   </main>
   <footer id="contacto">
