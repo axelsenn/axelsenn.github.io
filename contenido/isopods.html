@@ -45,11 +45,11 @@
   <section>
     <h2>Diseño y fabricación</h2>
     <p>El conjunto se compone de punta de silicona, filtro acústico, cuerpo, sellos de goma y tapa giratoria. El cuerpo y la tapa se fabrican por impresión 3D en resina (SLA). Los sellos cierran los orificios laterales y una bolilla de calce a presión fija la posición de la tapa.</p>
-    <div class="fotos">
-      <img src="../img/isopods-1.webp" alt="Detalle de la malla del filtro acústico" width="1000" height="1000" loading="lazy">
-      <img src="../img/isopods-2.webp" alt="Detalle de un orificio lateral abierto" width="1000" height="1000" loading="lazy">
-      <img src="../img/isopods-3.webp" alt="Cuerpo y tapa de perfil" width="1000" height="1000" loading="lazy">
-      <img src="../img/isopods-4.webp" alt="Interior de la tapa, con las muescas y la bolilla" width="1000" height="1000" loading="lazy">
+    <div class="fotos renders">
+      <img src="../img/isopods-foto-1.webp" alt="Protector completo, con el logo en la tapa" width="1000" height="1000" loading="lazy">
+      <img src="../img/isopods-foto-2.webp" alt="Corte del protector, con las dos cámaras a la vista" width="1000" height="1000" loading="lazy">
+      <img src="../img/isopods-foto-3.webp" alt="Interior de la tapa, con las muescas y la bolilla" width="1000" height="1000" loading="lazy">
+      <img src="../img/isopods-foto-4.webp" alt="Despiece del cuerpo, los sellos, la tapa y el filtro" width="1000" height="1000" loading="lazy">
     </div>
   </section>
 
@@ -131,7 +131,7 @@
   .ficha h1, .ficha .resumen, .ficha .boton-portada { grid-column: 1; position: relative; z-index: 1; }
   .portada { grid-area: 1 / 1 / 6 / 3; width: min(84%, 1080px, (100svh - 120px) * 1.204); /* el último valor hace que entre entera en el alto de la pantalla */ height: auto; justify-self: end; margin-right: 18vw; /* más grande = más a la izquierda */ }
   /* En modo oscuro, una luz detrás para que el negro del producto no se pierda */
-  .oscuro .portada, .oscuro .corte-foto { background: radial-gradient(closest-side, #b9c6cb, #7f9097 45%, transparent); }
+  .oscuro .portada, .oscuro .corte-foto, .oscuro .renders img { background: radial-gradient(closest-side, #b9c6cb, #7f9097 45%, transparent); }
 
   /* Introducción */
   .grande { font-size: clamp(22px, 2.5vw, 32px); line-height: 1.3; max-width: 34em; text-wrap: pretty; }
