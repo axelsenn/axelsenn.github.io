@@ -83,6 +83,22 @@
   </section>
 
   <section>
+    <h2>Consigna</h2>
+    <p>Trabajo grupal para la materia Mastering y Postproducción, 2023. El objetivo era realizar en Wwise el sonido de un videojuego, sin interfaz gráfica, con el transcurso de un día como variable principal. Al menos otras cinco variables debían depender de la hora y de otro factor de interacción.</p>
+    <table class="variables">
+      <thead><tr><th>Sonido</th><th>Según la hora</th><th>Según la interacción</th></tr></thead>
+      <tbody>
+        <tr><th>Tráfico</th><td>Leve de noche, medio de día</td><td>Zona. Con lluvia se suma tráfico pesado</td></tr>
+        <tr><th>Pájaros y grillos</th><td>Pájaros de día, grillos de noche</td><td>Zona. Con lluvia no hay pájaros</td></tr>
+        <tr><th>Obra</th><td>De 9 a 16 h</td><td>Zona y cercanía. Se detiene con lluvia</td></tr>
+        <tr><th>Boliche</th><td>De 22 a 5 h</td><td>Zona y cercanía</td></tr>
+        <tr><th>Radio</th><td>Programación de mañana, tarde y noche</td><td>Dial, con tres emisoras</td></tr>
+        <tr><th>Cobro del viaje</th><td>Tarifa diurna o nocturna</td><td>Cantidad de pasajeros</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
     <h2>Comportamiento del sistema</h2>
     <dl>
       <dt>Motor</dt><dd>Una misma grabación en dos capas, motor y escape, con pitch y volumen según las RPM. Una curva de pitch sobre la velocidad reproduce cinco marchas, con cambios a 10, 25, 45 y 70 km/h</dd>
@@ -90,11 +106,9 @@
       <dt>Tráfico</dt><dd>Tres densidades según la hora: leve de noche, media de día y pesada cuando llueve de día. Cada una encadena grabaciones al azar, con fundidos de 10 s</dd>
       <dt>Campo</dt><dd>Pájaros de día y grillos de noche, con curvas sobre la hora. El paso entre ciudad y campo dura 10 s</dd>
       <dt>Lluvia</dt><dd>Entra y sale en 10 s y alterna al azar entre cuatro grabaciones. Al llover se detienen la obra y los pájaros</dd>
-      <dt>Zonas puntuales</dt><dd>Boliche de 22 a 5 h, obra de 9 a 16 h, tren de 5 a 22 h y río en el campo</dd>
+      <dt>Zonas puntuales</dt><dd>Boliche, obra, río y tren se disparan al pasar cerca. El tren circula de 5 a 22 h y el río está en el campo</dd>
       <dt>Cámara</dt><dd>En la vista interior, un pasabajos por capa, más marcado en el tráfico que en el resto</dd>
       <dt>Nafta</dt><dd>Por debajo del 30 %, una alerta cada 30 s que sube de volumen a medida que baja el tanque. Por debajo del 10 % se repite cada 2 s. En cero, el motor se apaga</dd>
-      <dt>Radio</dt><dd>El dial elige entre tres emisoras, y cada una tiene su identificación y sus temas para la mañana, la tarde y la noche</dd>
-      <dt>Cobro</dt><dd>La cantidad de monedas depende de los pasajeros y de la tarifa, diurna o nocturna</dd>
     </dl>
   </section>
 
@@ -104,7 +118,6 @@
     <div class="capitulos" role="group" aria-label="Ir a un momento del video">
       <button type="button" data-seg="0">Motor</button><button type="button" data-seg="75.5">Aceleración</button><button type="button" data-seg="131.5">Derrape</button><button type="button" data-seg="194.5">Bocina</button><button type="button" data-seg="206.5">Boliche</button><button type="button" data-seg="248.5">Lluvia</button><button type="button" data-seg="299.5">Tráfico</button><button type="button" data-seg="352.5">Obra</button><button type="button" data-seg="412.5">Tren</button><button type="button" data-seg="442.5">Campo</button><button type="button" data-seg="509.5">Cámara interior</button><button type="button" data-seg="585.5">Nafta</button><button type="button" data-seg="638.5">Radio</button>
     </div>
-    <p>Proyecto grupal realizado en Wwise.</p>
     <details class="creditos">
       <summary>Créditos de sonido</summary>
       <ul>
@@ -154,13 +167,16 @@
   .taxi dd { margin: 0; max-width: 66ch; }
   .taxi video { width: 100%; max-width: 960px; display: block; background: #1f272b; aspect-ratio: 1366 / 768; }
   .taxi .boton.borde { color: #eef1f4; border: 2px solid #64767e; }
+  .variables { border-collapse: collapse; width: 100%; max-width: 900px; margin-top: 22px; }
+  .variables th, .variables td { text-align: left; vertical-align: top; padding: 10px 24px 10px 0; border-bottom: 1px solid var(--panel); }
+  .variables thead th { color: var(--suave); }
   .creditos summary { cursor: pointer; padding: 10px 0; font-weight: 700; }
   .creditos ul { margin: 0 0 12px; padding-left: 20px; }
   .capitulos { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 22px; }
   .capitulos button { min-height: 44px; padding: 6px 14px; border: 1px solid currentColor; background: none; color: inherit; }
   .capitulos button:hover { background: var(--panel); }
   @media (max-width: 900px) { .controles { grid-template-columns: 1fr; } }
-  @media (max-width: 640px) { .taxi dl { grid-template-columns: 1fr; gap: 2px; } .taxi dd { margin-bottom: 12px; } }
+  @media (max-width: 640px) { .variables { font-size: 15px; } .variables th, .variables td { padding-right: 12px; } .taxi dl { grid-template-columns: 1fr; gap: 2px; } .taxi dd { margin-bottom: 12px; } }
 </style>
 
 <script>
