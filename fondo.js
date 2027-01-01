@@ -2,6 +2,7 @@
 //  - alrededor del mouse se ve una zona de puntos, que lo acompaña:
 //    el mouse ocupa un lugar y corre los puntos que tiene al lado, y si se mueve rápido genera ondas
 //  - al hacer clic, o al tocar la pantalla en el celular, sale una onda que rebota en los bordes
+//    y en el banner de contacto (en el inicio, en "Sobre mí", que es el primer bloque de color)
 //  - al deslizar el dedo para bajar la página, sale una ondita suave donde se apoyó
 //  - las ondas se suman: donde coinciden se refuerzan, y donde se oponen se cancelan
 {
@@ -32,9 +33,18 @@
   const ctx = lienzo.getContext("2d");
   const quieto = matchMedia("(prefers-reduced-motion: reduce)");
 
-  let ancho, alto, ondas = [], toque = null, animando = false, antes = 0;
+  // El primer bloque de color de la página: tapa los puntos, así que para las ondas es una pared
+  const bloque = document.querySelector("#sobre-mi, footer");
+
+  let ancho, alto, piso, ondas = [], toque = null, animando = false, antes = 0;
   const mouse = { x: 0, y: 0, adentro: false };    // dónde está el mouse
   const zona = { x: 0, y: 0, luz: 0 };             // la zona lo sigue con un poco de retraso
+
+  // Dónde está la pared de abajo: el borde del bloque si se ve en pantalla; si no, el borde de la pantalla
+  function buscarPiso() {
+    const y = bloque ? bloque.getBoundingClientRect().top : alto;
+    return y > 0 && y < alto ? y : alto;
+  }
 
   // Rebotes con "fuentes imagen", el mismo truco que se usa en acústica de salas:
   // el rebote en una pared es igual a otra onda que sale desde el otro lado, como en un espejo.
@@ -43,10 +53,11 @@
     for (const o of ondas) {
       const s = Math.max(0, (ahora - o.t) / 1000);           // edad de la onda
       const amp = o.fuerza * (1 - s / o.dura), frente = s * VELOCIDAD;
+      const oy = Math.min(o.y, piso);                        // si se toca el banner, sale desde su borde
       const xs = o.rebota ? [[o.x, 1], [-o.x, REBOTE], [2 * ancho - o.x, REBOTE]] : [[o.x, 1]];
-      const ys = o.rebota ? [[o.y, 1], [-o.y, REBOTE], [2 * alto - o.y, REBOTE]] : [[o.y, 1]];
+      const ys = o.rebota ? [[oy, 1], [-oy, REBOTE], [2 * piso - oy, REBOTE]] : [[oy, 1]];
       for (const [x, gx] of xs) for (const [y, gy] of ys) {
-        const lejosX = Math.max(-x, 0, x - ancho), lejosY = Math.max(-y, 0, y - alto);
+        const lejosX = Math.max(-x, 0, x - ancho), lejosY = Math.max(-y, 0, y - piso);
         if (Math.hypot(lejosX, lejosY) > frente + ANCHO * 2) continue;   // todavía no entró a la pantalla
         const min = Math.max(0, frente - ANCHO * 2), max = frente + ANCHO * 2;
         lista.push({ x, y, amp: amp * gx * gy, frente, min2: min * min, max2: max * max });
@@ -61,9 +72,10 @@
     ondas = ondas.filter((o) => ahora - o.t < o.dura * 1000);
     ctx.clearRect(0, 0, ancho, alto);
     if (!ondas.length && zona.luz < 0.01) return;
+    piso = buscarPiso();                                     // cambia al bajar la página
     const empujon = APARTAR * zona.luz * (1 + 1.2 * Math.min(1, velocidad / RAPIDO));  // más rápido, empuja más
     const lista = fuentes(ahora), k = 2 * Math.PI / LARGO;
-    for (let y = SEPARACION / 2; y < alto; y += SEPARACION) {
+    for (let y = SEPARACION / 2; y < piso; y += SEPARACION) {
       for (let x = SEPARACION / 2; x < ancho; x += SEPARACION) {
         const z = Math.hypot(x - zona.x, y - zona.y) / ZONA;
         const cerca = z < 1.6 ? Math.exp(-z * z * 2) * zona.luz : 0;     // 1 = al lado del mouse

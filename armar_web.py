@@ -36,7 +36,7 @@ TEMAS = {"acustica": "Acústica", "electronica": "Electrónica", "audio": "Audio
 
 # ---------------------------------------------------------------- PROYECTOS
 # Cada línea es: (archivo, título, temas, resumen corto, dibujo provisorio)
-# El orden de la lista es el orden en la página.
+# El orden de la lista es el orden en la página, pero los completos (los que ya tienen su contenido) van siempre primeros.
 # Foto: guardala como img/<archivo>.jpg y reemplaza sola al dibujo.
 # Contenido: escribilo en contenido/<archivo>.html y aparece en la página del proyecto.
 PROYECTOS = [
@@ -71,6 +71,8 @@ PROYECTOS = [
     ("isopods", "ISOPODS", "diseno acustica",
      "Protección auditiva de atenuación variable para música en vivo.", dibujos.isopods),
 ]
+# Los que tienen contenido/<archivo>.html pasan adelante; el resto queda en el orden de la lista
+PROYECTOS.sort(key=lambda p: not (AQUI / "contenido" / f"{p[0]}.html").exists())
 
 
 # ================================================================ DE ACÁ PARA ABAJO SE ARMA EL HTML
@@ -161,7 +163,7 @@ def armar_inicio():
         <p class="resumen">{SOBRE_MI}</p>
         <div class="botones">
           <a class="boton" href="{CV}">CV español</a>
-          <a class="boton borde" href="{CV_INGLES}" hreflang="en" lang="en">CV English</a>
+          <a class="boton borde" href="{CV_INGLES}" hreflang="en" lang="en">English CV</a>
         </div>
       </div>
     </section>""")
