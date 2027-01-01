@@ -80,7 +80,7 @@ def imagen(archivo, titulo, dibujo, base=""):
     """Usa la foto si existe; si no, el dibujo provisorio."""
     for ext in ("jpg", "jpeg", "png", "webp"):
         if (AQUI / "img" / f"{archivo}.{ext}").exists():
-            return f'<img src="{base}img/{archivo}.{ext}" alt="{escape(titulo)}" loading="lazy">'
+            return f'<img src="{base}{version(f"img/{archivo}.{ext}")}" alt="{escape(titulo)}" loading="lazy">'
     return f'<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{dibujo()}</svg>'
 
 
