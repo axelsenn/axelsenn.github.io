@@ -90,22 +90,20 @@ header nav { display: flex; gap: 22px; margin-left: auto; }
 .grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(150px, 22%), 1fr)); gap: 26px 20px; }
 .cuadro { text-decoration: none; }
 .cuadro h3 { padding-top: 10px; }
-.cuadro:hover h3 { text-decoration: underline; text-decoration-color: var(--acento); text-decoration-thickness: 2px; }
 .foto { position: relative; aspect-ratio: 1; overflow: hidden; }
 .foto svg, .foto img { width: 100%; height: 100%; object-fit: cover; }
 
 /* En el celular no hay mouse: el resumen queda a la vista, debajo del título */
 .cuadro p { margin: 6px 0 0; font-size: 15px; line-height: 1.35; }
 
-/* Con mouse: el resumen aparece encima de la imagen */
+/* Con mouse, al posarse en un proyecto: la imagen crece apenas, aparece una rayita bajo el título y el resumen debajo */
 @media (hover: hover) {
-  .cuadro { position: relative; }
-  .cuadro p {
-    position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 1; margin: 0; padding: 18px;
-    display: flex; align-items: end; background: rgb(23 62 73 / .95); color: #fff; font-size: 18px;
-    opacity: 0; transition: opacity .18s;
-  }
-  .cuadro:hover p, .cuadro:focus-visible p { opacity: 1; }
+  .cuadro h3 { padding-bottom: 7px; background: linear-gradient(var(--acento), var(--acento)) 0 100% / 0 2px no-repeat; transition: background-size .35s ease-out; }
+  .cuadro p { opacity: 0; transform: translateY(-4px); transition: opacity .3s, transform .35s ease-out; }
+  .cuadro .foto > * { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .cuadro:is(:hover, :focus-visible) h3 { background-size: 32px 2px; }
+  .cuadro:is(:hover, :focus-visible) p { opacity: 1; transform: none; }
+  .cuadro:is(:hover, :focus-visible) .foto > * { transform: scale(1.035); }
 }
 
 /* Filtros: esconden los cuadros que no son del tema elegido */
@@ -160,4 +158,4 @@ footer a { font-size: 22px; }
   #inicio, .ficha, #sobre-mi, footer { grid-template-columns: 1fr; }
   .retrato { width: 120px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cuadro p, .cara { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cuadro p, .cuadro h3, .cuadro .foto > *, .cara { transition: none; } .cuadro .foto > * { transform: none !important; } }

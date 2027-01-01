@@ -68,7 +68,7 @@ PROYECTOS = [
      "Diseño de un estudio para postproducción de sonido.", dibujos.postpro),
     ("laboratorio", "Trabajos de laboratorio", "electronica",
      "Fuente doble, preamplificadores y otros circuitos.", dibujos.labo),
-    ("isopods", "ISOPODS", "diseno acustica",
+    ("isopods", "Isopods", "diseno acustica",
      "Protección auditiva de atenuación variable para música en vivo.", dibujos.isopods),
 ]
 # Los que tienen contenido/<archivo>.html pasan adelante; el resto queda en el orden de la lista
