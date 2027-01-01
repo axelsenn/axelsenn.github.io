@@ -129,7 +129,7 @@
   .ficha .resumen { grid-row: 3; font-size: clamp(20px, 2vw, 27px); line-height: 1.3; margin: 18px 0 26px; }
   .ficha .boton-portada { grid-row: 4; margin: 0; }
   .ficha h1, .ficha .resumen, .ficha .boton-portada { grid-column: 1; position: relative; z-index: 1; }
-  .portada { grid-area: 1 / 1 / 6 / 3; width: min(84%, 1080px); height: auto; justify-self: end; }
+  .portada { grid-area: 1 / 1 / 6 / 3; width: min(84%, 1080px, (100svh - 120px) * 1.204); /* el último valor hace que entre entera en el alto de la pantalla */ height: auto; justify-self: end; }
   /* En modo oscuro, una luz detrás para que el negro del producto no se pierda */
   .oscuro .portada, .oscuro .corte-foto { background: radial-gradient(closest-side, #b9c6cb, #7f9097 45%, transparent); }
 
