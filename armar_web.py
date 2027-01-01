@@ -139,7 +139,7 @@ def armar_inicio():
         <h3>{escape(tit)}</h3>
         <p>{escape(res)}</p>
       </a>""" for arch, tit, temas, res, dib in PROYECTOS)
-    return pagina(f"{NOMBRE} | Portfolio de sonido", f"""    <section id="inicio">
+    return pagina(f"{NOMBRE} | Portfolio", f"""    <section id="inicio">
       <img class="retrato" src="img/axel.webp" alt="Foto de {NOMBRE}" width="640" height="640">
       <div>
         <h1>{NOMBRE}</h1>
