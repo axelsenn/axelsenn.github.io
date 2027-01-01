@@ -122,9 +122,9 @@
 
   <section>
     <h2>Sesión original en Wwise</h2>
-    <video id="video" controls preload="metadata" playsinline poster="../img/juego-taxi-poster.webp" src="../img/juego-taxi-sesion.mp4"></video>
+    <video id="video" controls preload="metadata" playsinline poster="../img/juego-taxi-poster.webp" src="../img/juego-taxi-sesion.mp4?v=2"></video>
     <div class="capitulos" role="group" aria-label="Ir a un momento del video">
-      <button type="button" data-seg="3">Motor</button><button type="button" data-seg="81">Aceleración</button><button type="button" data-seg="137">Derrape</button><button type="button" data-seg="200">Bocina</button><button type="button" data-seg="212">Boliche</button><button type="button" data-seg="254">Lluvia</button><button type="button" data-seg="305">Tráfico</button><button type="button" data-seg="358">Obra</button><button type="button" data-seg="418">Tren</button><button type="button" data-seg="448">Campo</button><button type="button" data-seg="515">Cámara interior</button><button type="button" data-seg="591">Nafta</button><button type="button" data-seg="644">Radio</button>
+      <button type="button" data-seg="0">Motor</button><button type="button" data-seg="75.5">Aceleración</button><button type="button" data-seg="131.5">Derrape</button><button type="button" data-seg="194.5">Bocina</button><button type="button" data-seg="206.5">Boliche</button><button type="button" data-seg="248.5">Lluvia</button><button type="button" data-seg="299.5">Tráfico</button><button type="button" data-seg="352.5">Obra</button><button type="button" data-seg="412.5">Tren</button><button type="button" data-seg="442.5">Campo</button><button type="button" data-seg="509.5">Cámara interior</button><button type="button" data-seg="585.5">Nafta</button><button type="button" data-seg="638.5">Radio</button>
     </div>
     <p>Proyecto grupal realizado en Wwise.</p>
     <details class="creditos">
@@ -396,7 +396,17 @@
     for (let y = 222 - h; y < 196; y += 20) for (let v = x + 9; v < x + w - 9; v += 15) if ((v * 7 + y * 3) % 5 < 2) rects.push(crear("rect", { x: v, y, width: 6, height: 9 }, $("#ciudad")));
     x += w + 6;
   }
-  for (let i = 0; i < 70; i++) { const x = (i * 137) % 920, y = (i * 71) % 250; crear("line", { x1: x, y1: y, x2: x - 5, y2: y + 17 }, $("#gotas")); }
+  // Lluvia: dos planos de gotas. Cada plano se dibuja dos veces, una arriba de la otra, para que al repetirse no se note el salto.
+  // Las gotas caen en la misma dirección en que están inclinadas.
+  const ALTO = 260, CORRE = 76, azar = (n) => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
+  const lluvias = [{ gotas: 55, largo: 13, vel: 430, opacity: .5 }, { gotas: 45, largo: 22, vel: 640, opacity: 1 }].map((l, k) => {
+    const g = crear("g", { opacity: l.opacity }, $("#gotas"));
+    for (let i = 0; i < l.gotas; i++) {
+      const x = -10 + 1000 * (i + azar(i + 1 + k * 99)) / l.gotas, y = ALTO * azar(i * 3.7 + 11 + k * 57);
+      for (const copia of [0, 1]) crear("line", { x1: x + CORRE * copia, y1: y - ALTO * copia, x2: x + CORRE * copia - l.largo * CORRE / ALTO, y2: y - ALTO * copia + l.largo }, g);
+    }
+    return { g, vel: l.vel };
+  });
   const mezclar = (a, b, k) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k))})`;
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let avance = 0;
@@ -416,7 +426,7 @@
     $("#linea").setAttribute("stroke-dashoffset", avance % 60);
     $$(".rueda path").forEach((p) => p.setAttribute("transform", `rotate(${(avance * 3) % 360})`));
     $("#auto").setAttribute("transform", `translate(390 ${150 + (estado.motor ? Math.sin(performance.now() / 45) * .5 : 0)}) rotate(${estado.derrape ? -4 : 0} 75 60)`);
-    $("#gotas").setAttribute("transform", `translate(0 ${(performance.now() / 4) % 17})`);
+    for (const { g, vel } of lluvias) { const p = (performance.now() / 1000 * vel / ALTO) % 1; g.setAttribute("transform", `translate(${-CORRE * p} ${ALTO * p})`); }
   }
 
 
