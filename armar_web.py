@@ -41,7 +41,7 @@ TEMAS = {"acustica": "Acústica", "electronica": "Electrónica", "audio": "Audio
 # Contenido: escribilo en contenido/<archivo>.html y aparece en la página del proyecto.
 PROYECTOS = [
     ("parametros-acusticos", "Software de parámetros acústicos", "acustica codigo",
-     "Programa para medir los parámetros acústicos de una sala.", dibujos.parametros),
+     "Programa en Python que calcula T60, EDT, C80 y D50 a partir de la respuesta al impulso de una sala.", dibujos.parametros),
     ("juego-taxi", "Sonido para un juego de taxi", "audio",
      "Diseño sonoro para un juego estilo Taxi Driver.", dibujos.taxi),
     ("mixer", "Mixer de 3 canales", "electronica",

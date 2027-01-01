@@ -23,17 +23,491 @@
   </header>
   <main>
     <article class="ficha">
-      <div class="foto"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="0" y="0" width="400" height="400" fill="var(--azul)" rx="0"/><rect x="28" y="136" width="11" height="194" fill="var(--acento)" rx="0"/><rect x="46" y="101" width="11" height="229" fill="var(--acero)" rx="0"/><rect x="65" y="137" width="11" height="193" fill="var(--acero)" rx="0"/><rect x="84" y="212" width="11" height="118" fill="var(--acero)" rx="0"/><rect x="102" y="191" width="11" height="139" fill="var(--acero)" rx="0"/><rect x="120" y="213" width="11" height="117" fill="var(--blanco)" rx="0"/><rect x="139" y="258" width="11" height="72" fill="var(--blanco)" rx="0"/><rect x="158" y="246" width="11" height="84" fill="var(--blanco)" rx="0"/><rect x="176" y="259" width="11" height="71" fill="var(--blanco)" rx="0"/><rect x="194" y="287" width="11" height="43" fill="var(--blanco)" rx="0"/><rect x="213" y="279" width="11" height="51" fill="var(--blanco)" rx="0"/><rect x="232" y="287" width="11" height="43" fill="var(--blanco)" rx="0"/><rect x="250" y="304" width="11" height="26" fill="var(--blanco)" rx="0"/><rect x="268" y="299" width="11" height="31" fill="var(--blanco)" rx="0"/><rect x="287" y="304" width="11" height="26" fill="var(--blanco)" rx="0"/><rect x="306" y="314" width="11" height="16" fill="var(--blanco)" rx="0"/><rect x="324" y="311" width="11" height="19" fill="var(--blanco)" rx="0"/><rect x="342" y="314" width="11" height="16" fill="var(--blanco)" rx="0"/><rect x="361" y="320" width="11" height="10" fill="var(--blanco)" rx="0"/><rect x="0" y="330" width="400" height="5" fill="var(--blanco)" rx="0"/></svg></div>
+      <div class="foto"><img src="../img/parametros-acusticos.webp?v=657808539" alt="Software de parámetros acústicos" loading="lazy"></div>
       <div>
         <h1>Software de parámetros acústicos</h1>
         <p class="temas">Acústica, Código</p>
-        <p class="resumen">Programa para medir los parámetros acústicos de una sala.</p>
-        <p class="falta">Falta: qué problema resolvía, qué hiciste, resultado, y fotos, audio, código o PDF.</p>
+        <p class="resumen">Programa en Python que calcula T60, EDT, C80 y D50 a partir de la respuesta al impulso de una sala.</p>
+        <!-- Contenido de la página del software de parámetros acústicos.
+     Para cambiar un texto, editalo acá y después ejecutá: python armar_web.py
+
+     Cómo funciona: la página descarga Python (Pyodide) y corre "Calculo de parametros.py" tal cual está
+     en img/parametros-acusticos-programa.zip, que trae también los otros módulos y dos audios.
+     En el navegador no hay consola ni ventanas de Matplotlib: el "puente" de abajo las reemplaza.
+     Si cambiás el programa, rearmá ese zip y subile el número al ?v= del botón de descarga. -->
+<div class="param">
+
+  <section class="escritorio" id="escritorio" aria-label="Programa">
+    <div class="ventana" id="inicio-programa">
+      <div class="barra"><span>Calculo de parametros.py</span></div>
+      <form class="arranque" id="arranque">
+        <fieldset>
+          <legend>Respuesta al impulso</legend>
+          <label><input type="radio" name="audio" value="Impulso sintetizado Dixon.wav" checked> Dixon Studio Theater, sintetizada</label>
+          <label><input type="radio" name="audio" value="Impulso sintetizado Genesis.wav"> Genesis 6 Studio, sintetizada</label>
+          <label><input type="radio" name="audio" value="propio"> Un archivo .wav propio</label>
+          <div id="propio" hidden>
+            <input type="file" id="archivo" accept=".wav,audio/wav" aria-label="Archivo .wav">
+            <p>Se analiza en el navegador, sin subirlo. Se toma el canal 1 desde el máximo de la señal, hasta 6 s.</p>
+          </div>
+        </fieldset>
+        <button id="ejecutar" class="boton" type="submit">Ejecutar el programa</button>
+        <p id="estado" role="status">Se ejecuta en Python, en el navegador. La primera carga requiere unos 40 MB.</p>
+      </form>
+    </div>
+
+    <div class="ventana consola" id="consola" hidden>
+      <div class="barra"><span>Consola</span><button id="cerrar" type="button" aria-label="Cerrar el programa">✕</button></div>
+      <div class="terminal" id="terminal" tabindex="0" aria-label="Salida del programa">
+        <pre id="salida"></pre>
+        <form id="entrada" hidden novalidate>
+          <label for="limite" id="pregunta"></label>
+          <input id="limite" inputmode="decimal" autocomplete="off">
+          <div><button type="submit">Ingresar</button><button type="button" id="todas"></button></div>
+        </form>
+      </div>
+    </div>
+    <div class="ventana figura" id="figura" hidden>
+      <div class="barra"><span>Figure 1</span>
+        <div id="pasar" hidden><button type="button" id="antes" aria-label="Banda anterior">‹</button><span id="cual"></span><button type="button" id="despues" aria-label="Banda siguiente">›</button></div>
+      </div>
+      <div class="lamina"><img id="grafico" alt=""><i id="marca" hidden></i></div>
+    </div>
+    <p id="aviso" role="status"></p>
+  </section>
+
+  <section>
+    <h2>Resultados</h2>
+    <p>T60 (T20) de la respuesta al impulso medida en el Dixon Studio Theater, de la Universidad de York, comparado con REW sobre el mismo archivo y con los valores que publica la base Open Air.</p>
+    <figure class="comparacion">
+      <p class="leyenda"><span class="s-soft">Software</span><span class="s-rew">REW</span><span class="s-open">Open Air</span></p>
+      <div id="curvas"></div>
+      <figcaption id="lectura">T60 [s] por banda de octava [Hz]. REW no da resultado en 31,5 Hz ni en 16 kHz.</figcaption>
+    </figure>
+    <details>
+      <summary>Ver los valores</summary>
+      <table id="tabla">
+        <thead><tr><th>Banda [Hz]</th><th>Software</th><th>REW</th><th>Open Air</th></tr></thead>
+        <tbody>
+          <tr><th>31,5</th><td>1,93</td><td>–</td><td>1,76</td></tr>
+          <tr><th>63</th><td>1,56</td><td>1,36</td><td>1,55</td></tr>
+          <tr><th>125</th><td>1,10</td><td>0,87</td><td>1,16</td></tr>
+          <tr><th>250</th><td>1,34</td><td>1,30</td><td>1,16</td></tr>
+          <tr><th>500</th><td>1,12</td><td>0,87</td><td>1,09</td></tr>
+          <tr><th>1000</th><td>1,14</td><td>1,00</td><td>1,14</td></tr>
+          <tr><th>2000</th><td>1,14</td><td>1,06</td><td>1,10</td></tr>
+          <tr><th>4000</th><td>0,92</td><td>0,82</td><td>0,86</td></tr>
+          <tr><th>8000</th><td>0,69</td><td>0,52</td><td>0,65</td></tr>
+          <tr><th>16000</th><td>0,38</td><td>–</td><td>0,41</td></tr>
+        </tbody>
+      </table>
+    </details>
+    <p>Con la respuesta sintetizada, cuyo T60 se conoce de antemano, el error es menor al 1 % entre 250 Hz y 2 kHz y llega al 5 % en las bandas extremas. El C80 difiere de REW en menos de 0,2 dB entre 250 Hz y 8 kHz.</p>
+    <p>En el Genesis 6 Studio medido, el software da 0,51 s en 1 kHz y REW 0,44 s, lejos de los 0,19 s de Open Air. En las mediciones reales, C80 y D50 también se apartan más de la referencia.</p>
+  </section>
+
+  <section>
+    <h2>Procesamiento</h2>
+    <div class="dos">
+      <dl>
+        <dt>Medición</dt><dd>Sine sweep logarítmico y filtro inverso. La convolución de ambos da la respuesta al impulso. También genera ruido rosa para ajustar el nivel de la fuente</dd>
+        <dt>Filtrado</dt><dd>Butterworth por bandas de octava o de tercio de octava, según IEC 61260</dd>
+        <dt>Suavizado</dt><dd>Promedio móvil sobre la señal filtrada</dd>
+        <dt>Decaimiento</dt><dd>Integral de Schroeder en dB, con límite de integración elegido por el usuario en cada banda</dd>
+        <dt>Regresión</dt><dd>Cuadrados mínimos sobre el tramo útil</dd>
+        <dt>Parámetros</dt><dd>EDT, T60 a partir de T10, T20 y T30, C80 y D50, según ISO 3382</dd>
+        <dt>Herramientas</dt><dd>NumPy, SciPy, Matplotlib, pandas, SoundFile y sounddevice</dd>
+      </dl>
+<pre><code># Integral de Schroeder
+E = cumsum(p[::-1] ** 2)[::-1]
+
+# Regresión por cuadrados mínimos
+b = inv(X.T.dot(X)).dot(X.T).dot(y)
+yhat = X.dot(b)
+
+# Calcular T60(T20)
+T_60_20 = (T_25-T_5)*3
+
+# C80
+t = int((80 / 1000.0) * fs)
+c = 10 * np.log10(np.sum(p2[0:t]) / np.sum(p2[t:]))
+
+# D50
+t = int((50 / 1000.0) * fs)
+D_50 = (np.sum(p2[0:t]) / np.sum(p2[0:]))</code></pre>
+    </div>
+    <p class="origen">Trabajo práctico de Señales y Sistemas, UNTREF, 2022. Desarrollado por Axel Senn y Federico Gomez.</p>
+    <p class="bajar"><a class="boton borde" id="codigo" href="../img/parametros-acusticos-programa.zip?v=1" download="parametros-acusticos.zip">Descargar el código (.zip)</a></p>
+  </section>
+</div>
+
+<style>
+  /* Estilos que usa solo esta página */
+  .ficha { display: block; }
+  .ficha > .foto, .ficha .temas { display: none; }   /* la imagen cuadrada se usa solo en el inicio */
+  .ficha h1 { font-size: clamp(38px, 5.6vw, 84px); }
+  .ficha .resumen { font-size: clamp(20px, 2vw, 27px); line-height: 1.3; margin: 14px 0 26px; }
+  .param section + section { padding-top: clamp(48px, 7vw, 88px); }
+  .param h2 { margin-bottom: 14px; }
+  .param [hidden] { display: none !important; }
+
+  /* El "escritorio" y las ventanas del programa */
+  .escritorio {
+    position: relative; background: var(--panel); padding: clamp(12px, 3vw, 40px) clamp(10px, 3vw, 40px) 54px;
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px;
+  }
+  .escritorio.andando { min-height: min(720px, 88vh); }
+  .ventana { background: #fff; color: #1b2027; box-shadow: 0 12px 34px rgb(20 28 34 / .28); border: 1px solid rgb(20 28 34 / .35); color-scheme: light; }
+  .barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; padding-left: 12px; font-size: 14px; background: #f3f4f6; }
+  .barra button { width: 44px; height: 36px; border: 0; background: none; font-size: 15px; color: inherit; cursor: pointer; }
+  #cerrar:hover { background: #c42b1c; color: #fff; }
+  #pasar { display: flex; align-items: center; } #pasar button { font-size: 22px; line-height: 1; } #pasar button:hover { background: #dfe2e6; }
+  #cual { min-width: 74px; text-align: center; font-variant-numeric: tabular-nums; }
+  #inicio-programa { width: min(100%, 520px); }
+  .arranque { padding: clamp(18px, 3vw, 30px); display: grid; gap: 18px; }
+  .arranque fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .arranque legend { font-weight: 700; padding: 0 0 6px; }
+  .arranque label { display: flex; gap: 10px; align-items: center; min-height: 40px; cursor: pointer; }
+  .arranque input[type=radio] { width: 18px; height: 18px; flex: none; margin: 0; accent-color: var(--acento); }
+  #propio { padding-left: 28px; } #propio input { font: inherit; font-size: 15px; max-width: 100%; }
+  #propio p { font-size: 15px; margin: 8px 0 0; }
+  .arranque > p { margin: 0; font-size: 15px; }
+  .arranque .boton { border: 0; font: inherit; font-weight: 700; font-size: 19px; padding: 16px 28px; cursor: pointer; justify-self: start; }
+  .arranque .boton:disabled { opacity: .6; cursor: progress; }
+
+  .consola { flex: 1 1 320px; max-width: 430px; }
+  .terminal { background: #14181d; color: #e6e9ec; height: min(520px, 62vh); overflow: auto; padding: 14px; font: 14px/1.5 ui-monospace, Consolas, Menlo, monospace; }
+  .terminal pre { margin: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #entrada input { width: 100%; margin: 8px 0; background: #232a32; color: #fff; border: 1px solid #55626e; border-radius: 0; font: inherit; font-size: 16px; padding: 8px; }
+  #entrada input.mal { outline: 3px solid var(--acento); }
+  #entrada div { display: flex; flex-wrap: wrap; gap: 8px; }
+  #entrada button { background: #2f3a45; color: #fff; border: 1px solid #55626e; font: inherit; padding: 9px 12px; cursor: pointer; text-align: left; }
+  #entrada button:hover { background: #44525f; }
+  .figura { flex: 1 1 480px; max-width: 800px; }
+  .lamina { position: relative; } .lamina img { width: 100%; height: auto; }
+  .lamina.elegir { cursor: crosshair; }
+  #marca { position: absolute; width: 2px; background: var(--acento); pointer-events: none; }
+  #aviso { position: absolute; left: 16px; right: 16px; bottom: 14px; margin: 0; max-width: none; text-align: center; font-size: 15px; line-height: 1.25; }
+
+  /* Gráfico de resultados */
+  .param { --soft: #bf4d33; --rew: #0f7fa3; --open: #6b7076; }
+  .oscuro .param { --soft: #d9694e; --rew: #2fa3c7; --open: #a9b0b6; }
+  .comparacion { margin: 24px 0 14px; max-width: 980px; }
+  .leyenda { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 6px; font-size: 16px; }
+  .leyenda span::before { content: ""; display: inline-block; width: 22px; border-top: 3px solid var(--c); margin-right: 8px; vertical-align: middle; }
+  .s-soft { --c: var(--soft); } .s-rew { --c: var(--rew); } .s-open { --c: var(--open); } .leyenda .s-open::before { border-top-style: dashed; }
+  #curvas svg { width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+  #curvas text { fill: var(--texto); font-size: 14px; }
+  #curvas .guia { stroke: var(--texto); opacity: .16; }
+  #curvas path { fill: none; stroke: var(--c); stroke-width: 2; }
+  #curvas path.s-open { stroke-dasharray: 6 5; }
+  #curvas circle { fill: var(--c); stroke: var(--fondo); stroke-width: 2; }
+  .comparacion figcaption { font-size: 15px; min-height: 3em; font-variant-numeric: tabular-nums; }
+  .param details { margin-bottom: 22px; } .param summary { cursor: pointer; padding: 8px 0; font-weight: 700; }
+  .param table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .param :is(td, th) { padding: 5px 22px 5px 0; text-align: right; border-bottom: 1px solid color-mix(in srgb, var(--texto) 20%, transparent); }
+
+  .dos { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px 56px; align-items: start; margin-top: 22px; }
+  .dos dl { margin: 0; }
+  .dos dt { font-weight: 700; border-top: 1px solid color-mix(in srgb, var(--texto) 25%, transparent); padding-top: 9px; }
+  .dos dd { margin: 0 0 11px; }
+  .dos pre { margin: 0; padding: 20px clamp(16px, 2.4vw, 28px); background: var(--panel); overflow-x: auto; font: 15px/1.6 ui-monospace, Consolas, Menlo, monospace; }
+  .dos code { font: inherit; }
+  .origen { margin-top: 26px; }
+  @media (max-width: 860px) {
+    .dos { grid-template-columns: 1fr; }
+    .figura, .consola { flex-basis: 100%; max-width: none; } .figura { order: -1; } .terminal { height: 330px; }
+  }
+</style>
+
+<!-- PUENTE EN PYTHON: reemplaza la consola y las ventanas de Matplotlib, que no existen en el navegador -->
+<script type="text/plain" id="puente">
+import sys, os, re, io, warnings
+os.chdir("/programa")
+sys.path.insert(0, "/programa")
+import matplotlib
+matplotlib.use("agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import soundfile as sf
+from js import mandarFigura, mandarTexto, pedirDato     # funciones de JavaScript
+warnings.filterwarnings("ignore")
+
+class Consola(io.TextIOBase):
+    def write(self, texto):
+        mandarTexto(texto)
+        return len(texto)
+sys.stdout = Consola()
+
+def mostrar(*a, **k):
+    """plt.show(): manda el gráfico a la página, con la posición de los ejes para poder elegir el límite tocando."""
+    figura = plt.gcf()
+    ejes, png = figura.axes[0], io.BytesIO()
+    figura.savefig(png, format="png")
+    caja, (x0, x1) = ejes.get_position(), ejes.get_xlim()
+    mandarFigura(png.getvalue(), caja.x0, caja.x1, 1 - caja.y1, 1 - caja.y0, x0, x1)
+    plt.close("all")
+plt.show = mostrar
+
+def preparar_propio():
+    """Deja el .wav del visitante como lo espera el programa: un canal y desde la llegada del sonido directo."""
+    datos, fs = sf.read("propio_original.wav", always_2d=True)
+    if fs < 44100:
+        raise ValueError("AVISO:El archivo tiene que tener una frecuencia de muestreo de 44,1 kHz o más.")
+    canal = datos[:, 0]
+    if not len(canal) or not np.any(canal):
+        raise ValueError("AVISO:El archivo no tiene señal en el canal 1.")
+    canal = canal[np.argmax(np.abs(canal)):][:int(6 * fs)]
+    if len(canal) < 0.3 * fs:
+        raise ValueError("AVISO:El archivo es muy corto: hacen falta al menos 0,3 s después del máximo.")
+    sf.write("propio.wav", canal / np.max(np.abs(canal)), fs, subtype="FLOAT")
+
+async def correr(audio, pulgadas_x, pulgadas_y, pixeles):
+    """Corre el programa. Lo único que cambia es qué audio abre y que en la web hay que *esperar* (await) cada dato."""
+    from pyodide.code import eval_code_async
+    plt.close("all")
+    plt.rcParams["figure.figsize"] = (pulgadas_x, pulgadas_y)
+    angosto = pulgadas_x < 6                                # márgenes, para aprovechar la ventana
+    plt.rcParams.update({"figure.subplot.left": .17 if angosto else .1, "figure.subplot.right": .97, "figure.subplot.top": .97, "figure.subplot.bottom": .13 if angosto else .1})
+    plt.rcParams["figure.dpi"] = plt.rcParams["savefig.dpi"] = pixeles / pulgadas_x
+    if audio == "propio.wav":
+        preparar_propio()
+    codigo = open("Calculo de parametros.py", encoding="utf-8").read()
+    codigo = re.sub(r"(?m)^    audio_name = .*$", f"    audio_name = {audio!r}", codigo)
+    codigo = codigo.replace("def Calculo_Parametros", "async def Calculo_Parametros").replace("= Calculo_Parametros", "= await Calculo_Parametros")
+    codigo = codigo.replace("float(input(", "float(await input(")
+    await eval_code_async(codigo, {"__name__": "__main__", "input": pedirDato})
+</script>
+
+<!-- Python corre en segundo plano (un "worker"), así la página no se traba mientras calcula -->
+<script type="text/plain" id="trabajador">
+let listo, responder;
+self.mandarTexto = texto => postMessage({ tipo: "texto", texto });
+self.mandarFigura = (png, ...ejes) => postMessage({ tipo: "figura", png: png.toJs ? png.toJs() : png, ejes });
+self.pedirDato = pregunta => { postMessage({ tipo: "dato", pregunta }); return new Promise(r => { responder = r; }); };
+onmessage = async ({ data: d }) => {
+  if (d.tipo === "respuesta") return responder(d.valor);
+  try {
+    listo ??= (async () => {
+      const { loadPyodide } = await import(d.pyodide + "pyodide.mjs");
+      const zip = fetch(d.programa).then(r => { if (!r.ok) throw new Error("programa"); return r.arrayBuffer(); });
+      const py = await loadPyodide({ indexURL: d.pyodide });
+      postMessage({ tipo: "estado", texto: "Descargando NumPy, SciPy y Matplotlib…" });
+      await py.loadPackage(["numpy", "scipy", "matplotlib", "soundfile"], { messageCallback() {} });
+      py.FS.mkdirTree("/programa");
+      py.unpackArchive(await zip, "zip", { extractDir: "/programa" });
+      postMessage({ tipo: "estado", texto: "Abriendo el programa…" });
+      py.runPython(d.puente);
+      return py;
+    })();
+    const py = await listo;
+    if (d.propio) py.FS.writeFile("/programa/propio_original.wav", new Uint8Array(d.propio));
+    postMessage({ tipo: "arranco" });
+    await py.globals.get("correr")(d.audio, ...d.tamano);
+    postMessage({ tipo: "fin" });
+  } catch (e) { postMessage({ tipo: "error", texto: String(e.message || e) }); }
+};
+</script>
+
+<script>
+(() => {
+  const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
+  const $ = id => document.getElementById(id);
+  const BANDAS = ["31,5", "63", "125", "250", "500", "1000", "2000", "4000", "8000", "16000"];
+  // Límites que usó Axel: están anotados al final de "Calculo de parametros.py"
+  const LIMITES = {
+    "Impulso sintetizado Dixon.wav": [1.8, 1.8, 1.3, 1.2, 1.2, 1.3, 1.3, 1, 0.7, 0.42],
+    "Impulso sintetizado Genesis.wav": [0.78, 0.66, 0.32, 0.28, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+  };
+  let trabajador, audio, banda, seguirSolo, figuras = [], actual = 0, ejes;
+
+  // ---------- Inicio
+  const elegido = () => document.querySelector("[name=audio]:checked").value;
+  document.querySelectorAll("[name=audio]").forEach(r => r.addEventListener("change", () => { $("propio").hidden = elegido() !== "propio"; }));
+  $("arranque").addEventListener("submit", async e => {
+    e.preventDefault();
+    const propio = elegido() === "propio", archivo = $("archivo").files[0];
+    if (propio && !archivo) { $("estado").textContent = "Elegí un archivo .wav."; return; }
+    if (propio && archivo.size > 60e6) { $("estado").textContent = "El archivo supera los 60 MB."; return; }
+    audio = propio ? "propio.wav" : elegido();
+    $("ejecutar").disabled = true;
+    if (!trabajador) {
+      $("estado").textContent = "Descargando Python…";
+      const codigo = $("trabajador").textContent;
+      trabajador = new Worker(location.protocol === "file:"       // abierta desde la compu, sin publicar, el blob no anda
+        ? "data:text/javascript," + encodeURIComponent(codigo)
+        : URL.createObjectURL(new Blob([codigo], { type: "text/javascript" })), { type: "module" });
+      trabajador.onmessage = recibir;
+      trabajador.onerror = () => fallo("");
+    }
+    // Tamaño de los gráficos: en el celular, más angostos para que se lean
+    const ancho = Math.min(800, $("escritorio").clientWidth - 20), nitidez = Math.min(2, devicePixelRatio || 1);
+    const tamano = ancho < 560 ? [5, 4.4, Math.round(ancho * nitidez)] : [8, 6, Math.round(800 * nitidez)];
+    trabajador.postMessage({ tipo: "correr", audio, tamano, pyodide: PYODIDE, programa: $("codigo").href,
+      puente: $("puente").textContent, propio: propio ? await archivo.arrayBuffer() : null });
+  });
+
+  function alInicio(texto) {
+    $("consola").hidden = $("figura").hidden = true;
+    $("inicio-programa").hidden = false;
+    $("escritorio").classList.remove("andando");
+    $("aviso").textContent = "";
+    $("ejecutar").disabled = false;
+    $("estado").textContent = texto;
+    figuras.forEach(f => URL.revokeObjectURL(f.src));
+    figuras = [];
+  }
+  function apagar() { trabajador?.terminate(); trabajador = null; }
+  function fallo(texto) {
+    console.error(texto);
+    const aviso = /AVISO:(.*)/.exec(texto), lectura = /LibsndfileError/.test(texto);
+    if (!aviso && !lectura) apagar();
+    alInicio(aviso ? aviso[1] : lectura ? "No se pudo leer el archivo. Tiene que ser un .wav." : "No se pudo abrir el programa. Revisá la conexión y probá de nuevo.");
+  }
+  $("cerrar").addEventListener("click", () => {
+    if (!$("escritorio").dataset.fin) apagar();          // si estaba a medio correr, se corta
+    alInicio("Elegí una respuesta al impulso para volver a ejecutar.");
+  });
+
+  // ---------- Mensajes que manda Python
+  function recibir({ data: d }) {
+    if (d.tipo === "estado") $("estado").textContent = d.texto;
+    if (d.tipo === "error") fallo(d.texto);
+    if (d.tipo === "arranco") {
+      banda = 0; seguirSolo = false; figuras = []; delete $("escritorio").dataset.fin;
+      $("salida").textContent = ""; $("entrada").hidden = $("pasar").hidden = $("figura").hidden = true;
+      $("inicio-programa").hidden = true; $("consola").hidden = false;
+      $("escritorio").classList.add("andando");
+      $("escritorio").scrollIntoView({ block: "start" });
+      $("aviso").textContent = "Filtrando y suavizando las 10 bandas…";
+    }
+    if (d.tipo === "texto") { $("salida").append(d.texto); }
+    if (d.tipo === "figura") {
+      figuras.push({ src: URL.createObjectURL(new Blob([d.png], { type: "image/png" })), ejes: d.ejes });
+      if (banda < 10 && !seguirSolo) ver(figuras.length - 1);
+      else if (banda === 10) $("aviso").textContent = `Graficando los resultados, ${figuras.length} de 10…`;
+    }
+    if (d.tipo === "dato") preguntar(d.pregunta);
+    if (d.tipo === "fin") {
+      $("escritorio").dataset.fin = 1;
+      $("pasar").hidden = false;
+      ver(5);                                            // 1000 Hz
+      irAResultados();
+      $("aviso").textContent = "Señal suavizada, integral de Schroeder y regresión. Cambiá de banda con las flechas.";
+    }
+  }
+
+  // Baja la consola hasta donde empiezan los resultados
+  function irAResultados() {
+    const pre = $("salida"); pre.normalize();
+    const r = document.createRange(), i = pre.textContent.indexOf("T60(T10) [s]");
+    if (i < 0) return;
+    r.setStart(pre.firstChild, i); r.collapse(true);
+    $("terminal").scrollTop += r.getBoundingClientRect().top - $("terminal").getBoundingClientRect().top - 14;
+  }
+
+  function ver(i) {
+    actual = i; ejes = figuras[i].ejes;
+    $("grafico").src = figuras[i].src;
+    $("grafico").alt = `Decaimiento en la banda de ${BANDAS[i % 10]} Hz`;
+    $("cual").textContent = `${BANDAS[i % 10]} Hz`;
+    $("marca").hidden = true;
+    $("figura").hidden = false;
+  }
+  const mover = d => ver((actual + d + figuras.length) % figuras.length);
+  $("antes").addEventListener("click", () => mover(-1));
+  $("despues").addEventListener("click", () => mover(1));
+
+  // ---------- El límite de cada banda: se escribe en la consola o se toca en el gráfico
+  const escribir = n => String(n).replace(".", ",");
+  function preguntar(pregunta) {
+    const propuesto = LIMITES[audio]?.[banda];
+    $("pregunta").textContent = pregunta;
+    if (seguirSolo) return responder(propuesto ?? seguirSolo);
+    $("entrada").hidden = false;
+    $("limite").value = propuesto ? escribir(propuesto) : "";
+    $("limite").classList.remove("mal");
+    $("todas").textContent = propuesto ? "Usar los límites del TP en todas" : "Usar este límite en las que faltan";
+    document.querySelector(".lamina").classList.add("elegir");
+    $("aviso").textContent = `Banda de ${BANDAS[banda]} Hz, ${banda + 1} de 10. Tocá el gráfico donde la integral deja de caer en línea recta.`;
+    marcar();
+    $("terminal").scrollTop = $("terminal").scrollHeight;
+  }
+  const leer = () => { const v = $("limite").value.trim().replace(",", "."); return /^\d*\.?\d+$/.test(v) && +v >= 0.02 && +v <= duracion() ? +v : null; };
+  const duracion = () => ejes[5] - (ejes[5] - ejes[4]) / 22;   // Matplotlib deja un 5 % de margen a cada lado
+  function marcar() {
+    const v = leer(), [x0, x1, arriba, abajo, t0, t1] = ejes;
+    $("marca").hidden = v === null;
+    if (v === null) return;
+    Object.assign($("marca").style, { left: `${(x0 + (v - t0) / (t1 - t0) * (x1 - x0)) * 100}%`, top: `${arriba * 100}%`, height: `${(abajo - arriba) * 100}%` });
+  }
+  function responder(valor) {
+    $("salida").append(`${$("pregunta").textContent}${valor}\n`);
+    $("entrada").hidden = true;
+    document.querySelector(".lamina").classList.remove("elegir");
+    banda++;
+    if (banda === 10) {                                  // las que siguen son las figuras finales
+      figuras.forEach(f => URL.revokeObjectURL(f.src)); figuras = [];
+      $("marca").hidden = true;
+    }
+    $("aviso").textContent = banda === 10 ? "Calculando los parámetros…" : "Graficando la banda siguiente…";
+    trabajador.postMessage({ tipo: "respuesta", valor: String(valor) });
+  }
+  function ingresar(todas) {
+    const v = leer();
+    $("limite").classList.toggle("mal", v === null);
+    if (v === null) { $("aviso").textContent = `Ingresá un tiempo en segundos, entre 0,02 y ${duracion().toFixed(2).replace(".", ",")}.`; return; }
+    if (todas) seguirSolo = v;
+    responder(v);
+  }
+  $("limite").addEventListener("input", marcar);
+  $("entrada").addEventListener("submit", e => { e.preventDefault(); ingresar(false); });
+  $("todas").addEventListener("click", () => ingresar(true));
+  $("grafico").addEventListener("click", e => {
+    if ($("entrada").hidden) return;
+    const c = $("grafico").getBoundingClientRect(), [x0, x1, , , t0, t1] = ejes;
+    const t = t0 + ((e.clientX - c.left) / c.width - x0) / (x1 - x0) * (t1 - t0);
+    $("limite").value = escribir(+Math.min(Math.max(t, 0.02), duracion()).toFixed(2));
+    $("limite").classList.remove("mal");
+    marcar();
+  });
+
+  // ---------- Gráfico de resultados: toma los valores de la tabla
+  const filas = [...$("tabla").tBodies[0].rows].map(f => [...f.cells].map(c => c.textContent));
+  const SERIES = [["s-open", 3, "Open Air"], ["s-rew", 2, "REW"], ["s-soft", 1, "Software"]];
+  const num = t => t === "–" ? null : +t.replace(",", ".");
+  function curvas() {
+    const W = Math.max(330, Math.min(980, $("curvas").clientWidth)), H = W < 560 ? 290 : 360;
+    const X = i => 38 + i * (W - 62) / 9, Y = v => H - 30 - v / 2 * (H - 44);
+    let s = [0, .5, 1, 1.5, 2].map(v => `<line class="guia" x1="38" x2="${W - 24}" y1="${Y(v)}" y2="${Y(v)}"/><text x="28" y="${Y(v) + 5}" text-anchor="end">${escribir(v)}</text>`).join("");
+    s += filas.map((f, i) => `<text x="${X(i)}" y="${H - 6}" text-anchor="middle">${+f[0] >= 1000 ? f[0] / 1000 + "k" : f[0]}</text>`).join("");
+    s += `<line class="guia" id="cursor" y1="14" y2="${H - 30}" visibility="hidden"/>`;
+    for (const [clase, col] of SERIES) {
+      const p = filas.map((f, i) => [X(i), num(f[col])]).filter(q => q[1] !== null).map(([x, v]) => [x, Y(v)]);
+      s += `<g class="${clase}"><path class="${clase}" d="M${p.join("L")}"/>${p.map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="5"/>`).join("")}</g>`;
+    }
+    $("curvas").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="T60 por banda de octava: software, REW y Open Air. Los valores están en la tabla de abajo.">${s}</svg>`;
+    const svg = $("curvas").firstChild, texto = $("lectura").dataset.texto ??= $("lectura").textContent;
+    const leerBanda = e => {
+      const c = svg.getBoundingClientRect(), i = Math.max(0, Math.min(9, Math.round(((e.clientX - c.left) * W / c.width - 38) * 9 / (W - 62))));
+      const cur = $("cursor"); cur.setAttribute("x1", X(i)); cur.setAttribute("x2", X(i)); cur.setAttribute("visibility", "visible");
+      $("lectura").textContent = `${filas[i][0]} Hz: software ${filas[i][1]} s, ` + (filas[i][2] === "–" ? "REW sin resultado" : `REW ${filas[i][2]} s`) + `, Open Air ${filas[i][3]} s.`;
+    };
+    svg.addEventListener("pointermove", leerBanda);
+    svg.addEventListener("pointerdown", leerBanda);
+    svg.addEventListener("pointerleave", () => { $("cursor").setAttribute("visibility", "hidden"); $("lectura").textContent = texto; });
+  }
+  curvas();
+  let anchoAntes = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== anchoAntes) { anchoAntes = innerWidth; curvas(); } });
+})();
+</script>
+
       </div>
     </article>
     <nav class="seguir">
       <a href="../index.html#proyectos">Todos los proyectos</a>
-      <a href="juego-taxi.html">Siguiente: Sonido para un juego de taxi</a>
+      <a href="efecto-gibbs.html">Siguiente: Efecto de Gibbs</a>
     </nav>
   </main>
   <footer id="contacto">
