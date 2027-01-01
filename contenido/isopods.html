@@ -10,7 +10,6 @@
   <section class="intro">
     <p class="grande">Isopods son protectores auditivos pasivos de atenuación variable, creados porque, al momento de desarrollar la idea, no existían opciones de este tipo accesibles y cómodas para el público masivo.</p>
     <dl class="datos-proyecto">
-      <div><dt>Contexto</dt><dd>Trabajo grupal para la materia Administración Estratégica de Empresas, 2023</dd></div>
       <div><dt>Alcance</dt><dd>Estudio de mercado, plan de negocios y prototipos en resina 3D</dd></div>
     </dl>
   </section>
@@ -135,7 +134,7 @@
 
   /* Introducción */
   .grande { font-size: clamp(22px, 2.5vw, 32px); line-height: 1.3; max-width: 34em; text-wrap: pretty; }
-  .datos-proyecto { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 40px; margin: 32px 0 0; }
+  .datos-proyecto { max-width: 560px; margin: 32px 0 0; }
   .datos-proyecto div { border-top: 2px solid var(--acento); padding-top: 12px; }
   .datos-proyecto dt { font-weight: 700; }
   .datos-proyecto dd { margin: 4px 0 0; }
@@ -181,7 +180,6 @@
   @media (max-width: 640px) {
     .ficha > div:last-child { display: block; padding-top: 12px; }
     .portada { width: 100%; margin: 28px 0 0; }
-    .datos-proyecto { grid-template-columns: 1fr; }
     .corte, .dos, .numeros { grid-template-columns: 1fr; }
     .fotos { grid-template-columns: 1fr 1fr; }
   }
