@@ -23,11 +23,11 @@
   </header>
   <main>
     <article class="ficha">
-      <div class="foto"><img src="../img/efecto-gibbs.webp?v=855223165" alt="Efecto de Gibbs" loading="lazy"></div>
+      <div class="foto"><img src="../img/efecto-gibbs.webp?v=333299204" alt="Efecto de Gibbs" loading="lazy"></div>
       <div>
         <h1>Efecto de Gibbs</h1>
         <p class="temas">Código</p>
-        <p class="resumen">Programa en Python que mide cuánto se pasa una serie de Fourier en cada salto de la señal.</p>
+        <p class="resumen">Programa en Python que cuantifica el sobreimpulso de las series de Fourier en las discontinuidades de una señal.</p>
         <!-- Contenido de la página del efecto de Gibbs.
      Para cambiar un texto, editalo acá y después ejecutá: python armar_web.py
 
@@ -43,7 +43,7 @@
         <img src="../img/efecto-gibbs-original.webp" alt="Gráficos del programa: diente de sierra con 10, 20, 50 y 80 armónicos" width="857" height="719">
         <div class="arranque">
           <button id="ejecutar" class="boton" type="button">Ejecutar el programa</button>
-          <p id="estado" role="status">Corre en Python, acá mismo. La primera vez descarga unos 20 MB.</p>
+          <p id="estado" role="status">Se ejecuta en Python, en el navegador. La primera carga requiere unos 20 MB.</p>
         </div>
       </div>
     </div>
@@ -59,9 +59,9 @@
   </section>
 
   <section>
-    <h2>Qué muestra</h2>
-    <p>El diente de sierra tiene un salto en cada período. Al sumar armónicos, el error cuadrático medio baja, pero el sobrepico no desaparece: se angosta y se acerca al salto. Su altura tiende a 8,95 % del salto por lado, 17,9 % en total.</p>
-    <p>La triangular es continua, sin saltos. Su serie converge sin sobrepico y con pocos armónicos.</p>
+    <h2>Convergencia de la serie</h2>
+    <p>La señal diente de sierra presenta una discontinuidad en cada período. Al aumentar la cantidad de armónicos, el error cuadrático medio disminuye, pero el sobreimpulso no se anula: se concentra en torno a la discontinuidad y su amplitud converge al 8,95 % del salto a cada lado, 17,9 % en total.</p>
+    <p>La señal triangular es continua. Su serie converge uniformemente, sin sobreimpulso, y alcanza un error bajo con pocos armónicos.</p>
   </section>
 
   <section>
@@ -70,8 +70,8 @@
       <dl>
         <dt>Diente de sierra</dt><dd>f(t) = π − ∑ (2/n) sen(nt)</dd>
         <dt>Triangular</dt><dd>f(t) = π + (4/π) ∑ [((−1)ⁿ − 1)/n²] cos(nt)</dd>
-        <dt>Efecto de Gibbs</dt><dd>2 (máx f − 2π) / 2π, contando los dos lados del salto</dd>
-        <dt>Entrada</dt><dd>Cantidad de armónicos, o error máximo: el programa busca cuántos hacen falta, hasta 100</dd>
+        <dt>Efecto de Gibbs</dt><dd>2 (máx f − 2π) / 2π, suma de ambos lados de la discontinuidad</dd>
+        <dt>Entrada</dt><dd>Cantidad de armónicos o error cuadrático medio máximo. En el segundo caso, el programa determina la cantidad mínima de armónicos, hasta 100</dd>
         <dt>Herramientas</dt><dd>NumPy, SciPy, Matplotlib y PySimpleGUI</dd>
       </dl>
 <pre><code># Definir función de aproximación
