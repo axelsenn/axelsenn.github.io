@@ -51,7 +51,7 @@ PROYECTOS = [
     ("juego-taxi", "Game Audio", "audio",
      "Sonido interactivo en Wwise para un videojuego de taxi, en función de la hora, la zona y el clima.", dibujos.taxi),
     ("mixer", "Mixer de 3 canales", "electronica",
-     "Mezclador con crossover de variable de estado.", dibujos.mixer),
+     "Mixer analógico para DJ con EQ isolator de 3 bandas y cruces ajustables.", dibujos.mixer),
     ("antivibratorios", "Medición de antivibratorios", "acustica codigo",
      "Transmisibilidad medida con Arduino y un acelerómetro MEMS.", dibujos.antivibratorio),
     ("corto-foley", "Foley y mezcla de un corto", "audio",
