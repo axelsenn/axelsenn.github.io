@@ -65,7 +65,7 @@ PROYECTOS = [
     ("medicion-parlante", "Medición de un parlante", "electronica acustica",
      "Trabajo práctico de electroacústica.", dibujos.parlante),
     ("estudio-postproduccion", "Estudio de postproducción", "diseno acustica",
-     "Diseño de un estudio para postproducción de sonido.", dibujos.postpro),
+     "Diseño de un estudio con sala Dolby Atmos 7.1.4 y sala de ADR y Foley, dentro de un galpón.", dibujos.postpro),
     ("laboratorio", "Trabajos de laboratorio", "electronica",
      "Fuente doble, preamplificadores y otros circuitos.", dibujos.labo),
     ("isopods", "Isopods", "diseno acustica",
