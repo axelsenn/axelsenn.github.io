@@ -17,8 +17,9 @@ AQUI = Path(__file__).parent
 # ---------------------------------------------------------------- TUS DATOS
 NOMBRE = "Axel Senn"
 TITULO = "Ingeniería de Sonido"
-PRESENTACION = ("Técnico electromecánico, con conocimientos en electrónica de audio, medición y diseño acústico, "
-                "postproducción de sonido y programación en Python.")
+SUBTITULO = "Técnico electromecánico"   # va chico, debajo del título
+PRESENTACION = ("Electrónica de audio, acústica, grabación, mezcla, mastering "
+                "y postproducción de sonido, y programación en Python.")
 # Programas que se ven debajo de la presentación. Cada línea es un tema: audio, acústica, y electrónica y dibujo técnico
 PROGRAMAS = ["Pro Tools · Reaper · Nuendo · iZotope RX · Wwise",
              "REW · Smaart · EASE · CadnaA · INSUL · COMSOL",
@@ -170,6 +171,7 @@ def armar_inicio():
       <div>
         <h1>{NOMBRE}</h1>
         <p class="titulo">{TITULO}</p>
+        <p class="subtitulo">{SUBTITULO}</p>
         <p>{PRESENTACION}</p>
         <p class="programas">{"<br>".join(PROGRAMAS)}</p>
         <a class="boton" href="#proyectos">Ver proyectos</a>
