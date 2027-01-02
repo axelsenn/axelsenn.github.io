@@ -17,7 +17,12 @@ AQUI = Path(__file__).parent
 # ---------------------------------------------------------------- TUS DATOS
 NOMBRE = "Axel Senn"
 TITULO = "Ingeniería de Sonido"
-PRESENTACION = "Técnico electromecánico. Me interesan la electrónica de audio, la acústica, la postproducción y el desarrollo de software."
+PRESENTACION = ("Técnico electromecánico, con conocimientos en electrónica de audio, medición y diseño acústico, "
+                "postproducción de sonido y programación en Python.")
+# Programas que se ven debajo de la presentación. Cada línea es un tema: audio, acústica, y electrónica y dibujo técnico
+PROGRAMAS = ["Pro Tools · Reaper · Nuendo · iZotope RX · Wwise",
+             "REW · Smaart · EASE · CadnaA · INSUL · COMSOL",
+             "Altium · AutoCAD · Inventor"]
 GITHUB = "https://github.com/axelsenn"
 LINKEDIN = "https://www.linkedin.com/in/axel-senn"
 WEB = "https://axelsenn.github.io"
@@ -164,6 +169,7 @@ def armar_inicio():
         <h1>{NOMBRE}</h1>
         <p class="titulo">{TITULO}</p>
         <p>{PRESENTACION}</p>
+        <p class="programas">{"<br>".join(PROGRAMAS)}</p>
         <a class="boton" href="#proyectos">Ver proyectos</a>
       </div>
     </section>
@@ -193,7 +199,7 @@ def armar_proyecto(i):
     sig = PROYECTOS[(i + 1) % len(PROYECTOS)]
     propio = AQUI / "contenido" / f"{arch}.html"
     contenido = propio.read_text(encoding="utf-8") if propio.exists() else (
-        '<p class="falta">Falta: qué problema resolvía, qué hiciste, resultado, y fotos, audio, código o PDF.</p>')
+        '<p class="falta">En construcción</p>')
     return pagina(f"{tit} | {NOMBRE}", f"""    <article class="ficha">
       <div class="foto">{imagen(arch, tit, dib, "../")}</div>
       <div>

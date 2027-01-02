@@ -40,7 +40,7 @@ a  { color: inherit; text-underline-offset: 4px; }
 img, svg { display: block; max-width: 100%; }
 a:focus-visible, button:focus-visible, label:focus-within { outline: 3px solid var(--acento); outline-offset: 3px; }
 
-/* Avisos de "Falta: ...". Desaparecen cuando esté el contenido. */
+/* Aviso de "En construcción". Desaparece cuando el proyecto tiene su contenido. */
 .falta { background: var(--aviso); color: var(--texto); padding: 6px 10px; font-size: 15px; width: fit-content; }
 
 /* ===== MENÚ ===== */
@@ -68,7 +68,8 @@ header nav { display: flex; gap: 22px; margin-left: auto; }
 }
 #inicio p { font-size: 20px; max-width: 42ch; margin: 18px 0 24px; }
 #inicio .titulo { font-size: clamp(21px, 2.4vw, 27px); font-weight: 700; line-height: 1.25; color: var(--suave); margin: 8px 0 0; }
-#inicio .titulo + p { margin-top: 14px; }
+#inicio .titulo + p { margin: 14px 0 16px; }
+#inicio .programas { font-size: 16px; max-width: none; color: var(--suave); margin: 0 0 24px; }
 .retrato { width: 170px; height: auto; border-radius: 50%; background: #cdb9a3; }   /* arena: se despega de la remera */
 .boton {
   display: inline-block; padding: 12px 22px; font-weight: 700; text-decoration: none;
@@ -157,5 +158,6 @@ footer a { font-size: 22px; }
 @media (max-width: 640px) {
   #inicio, .ficha, #sobre-mi, footer { grid-template-columns: 1fr; }
   .retrato { width: 120px; }
+  #inicio .programas { font-size: clamp(13px, 4vw, 15px); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cuadro p, .cuadro h3, .cuadro .foto > *, .cara { transition: none; } .cuadro .foto > * { transform: none !important; } }
