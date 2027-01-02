@@ -92,6 +92,12 @@ def concert():         # sala de conciertos vista desde arriba
         s += "".join(circ(200 + r * math.sin(a), 62 + r * math.cos(a), 6.5, W) for a in [(-.42 + .84 * i / (n - 1)) for i in range(n)])
     return s
 
+def galpon():          # galpón en corte, con el sonido rebotando adentro
+    s = rect(0, 0, 400, 400, C) + rect(0, 325, 400, 75, P) + poli([(40, 325), (40, 165), (200, 75), (360, 165), (360, 325)], T)
+    s += poli([(58, 310), (58, 175), (200, 95), (342, 175), (342, 310)], A)
+    s += linea([(105, 270), (200, 95), (295, 270)], D, 6) + linea([(105, 270), (200, 310), (295, 270)], D, 6)
+    return s + linea([(105, 270), (295, 270)], W, 6) + circ(105, 270, 17, D) + circ(295, 270, 17, P)
+
 def isopods():         # un isópodo visto de arriba
     s = rect(0, 0, 400, 400, A)
     for lado in (-1, 1):
