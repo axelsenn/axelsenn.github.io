@@ -48,11 +48,11 @@
 
   <section>
     <h2>Resultados</h2>
-    <p>T60 (T20) de la respuesta al impulso medida en el Dixon Studio Theater, de la Universidad de York, comparado con REW sobre el mismo archivo y con los valores que publica la base Open Air.</p>
+    <p>T60 (T20) de la respuesta al impulso medida en el Dixon Studio Theater, de la Universidad de York, comparado con REW V5.20.8 sobre el mismo archivo y con los valores que publica la base Open Air. El archivo es mono, de 96 kHz y 16 bits.</p>
     <figure class="comparacion">
       <p class="leyenda"><span class="s-soft">Software</span><span class="s-rew">REW</span><span class="s-open">Open Air</span></p>
       <div id="curvas"></div>
-      <figcaption id="lectura">T60 [s] por banda de octava [Hz]. REW no da resultado en 31,5 Hz ni en 16 kHz.</figcaption>
+      <figcaption id="lectura">T60 [s] por banda de octava [Hz]. Los valores de REW corresponden al tercio de octava centrado en cada frecuencia, sin resultado en 31,5 Hz ni en 16 kHz.</figcaption>
     </figure>
     <details>
       <summary>Ver los valores</summary>
@@ -63,29 +63,67 @@
           <tr><th>63</th><td>1,56</td><td>1,36</td><td>1,55</td></tr>
           <tr><th>125</th><td>1,10</td><td>0,87</td><td>1,16</td></tr>
           <tr><th>250</th><td>1,34</td><td>1,30</td><td>1,16</td></tr>
-          <tr><th>500</th><td>1,12</td><td>0,87</td><td>1,09</td></tr>
+          <tr><th>500</th><td>1,12</td><td>1,02</td><td>1,09</td></tr>
           <tr><th>1000</th><td>1,14</td><td>1,00</td><td>1,14</td></tr>
-          <tr><th>2000</th><td>1,14</td><td>1,06</td><td>1,10</td></tr>
+          <tr><th>2000</th><td>1,14</td><td>1,07</td><td>1,10</td></tr>
           <tr><th>4000</th><td>0,92</td><td>0,82</td><td>0,86</td></tr>
           <tr><th>8000</th><td>0,69</td><td>0,52</td><td>0,65</td></tr>
           <tr><th>16000</th><td>0,38</td><td>–</td><td>0,41</td></tr>
         </tbody>
       </table>
     </details>
-    <p>Con la respuesta sintetizada, cuyo T60 se conoce de antemano, el error es menor al 1 % entre 250 Hz y 2 kHz y llega al 5 % en las bandas extremas. El C80 difiere de REW en menos de 0,2 dB entre 250 Hz y 8 kHz.</p>
-    <p>En el Genesis 6 Studio medido, el software da 0,51 s en 1 kHz y REW 0,44 s, lejos de los 0,19 s de Open Air. En las mediciones reales, C80 y D50 también se apartan más de la referencia.</p>
+    <p>Respecto de Open Air, el desvío medio del software es del 5,8 %, con un máximo del 15,5 % en 250 Hz.</p>
+    <p>La validación se realizó con una respuesta sintetizada de T60 conocido: la suma de diez cosenos, uno por banda, con decaimiento exponencial. El error es menor al 1 % entre 250 Hz y 2 kHz y llega al 5 % en las bandas extremas. El C80 difiere de REW en menos de 0,2 dB entre 250 Hz y 8 kHz.</p>
+    <p>En el Genesis 6 Studio medido, el software obtiene 0,51 s en 1 kHz y REW, 0,44 s, frente a los 0,19 s que publica Open Air. </p>
+    <details>
+      <summary>Ver EDT, C80 y D50 del Dixon Studio Theater</summary>
+      <div class="ancho"><table class="medidas"><thead><tr><th rowspan="2">Banda [Hz]</th><th colspan="3">EDT [s]</th><th colspan="3">C80 [dB]</th><th colspan="3">D50</th></tr><tr><th>Software</th><th>REW</th><th>Open Air</th><th>Software</th><th>REW</th><th>Open Air</th><th>Software</th><th>REW</th><th>Open Air</th></tr></thead><tbody><tr><th>31,5</th><td>1,93</td><td>–</td><td>2,46</td><td>−10,17</td><td>–</td><td>−7,53</td><td>0,01</td><td>–</td><td>0,12</td></tr><tr><th>63</th><td>1,56</td><td>1,48</td><td>1,70</td><td>−1,80</td><td>4,70</td><td>−0,30</td><td>0,19</td><td>0,72</td><td>0,33</td></tr><tr><th>125</th><td>1,10</td><td>1,04</td><td>0,93</td><td>−2,11</td><td>−2,07</td><td>2,54</td><td>0,12</td><td>0,32</td><td>0,44</td></tr><tr><th>250</th><td>1,34</td><td>1,32</td><td>1,31</td><td>−0,54</td><td>3,25</td><td>−0,42</td><td>0,22</td><td>0,47</td><td>0,31</td></tr><tr><th>500</th><td>1,12</td><td>0,93</td><td>1,06</td><td>2,00</td><td>2,64</td><td>3,49</td><td>0,33</td><td>0,52</td><td>0,58</td></tr><tr><th>1000</th><td>1,14</td><td>1,24</td><td>1,06</td><td>2,01</td><td>1,87</td><td>3,07</td><td>0,38</td><td>0,47</td><td>0,52</td></tr><tr><th>2000</th><td>1,14</td><td>1,04</td><td>1,06</td><td>−2,00</td><td>0,36</td><td>1,60</td><td>0,14</td><td>0,33</td><td>0,42</td></tr><tr><th>4000</th><td>0,92</td><td>0,87</td><td>0,80</td><td>1,27</td><td>2,35</td><td>5,50</td><td>0,30</td><td>0,46</td><td>0,63</td></tr><tr><th>8000</th><td>0,69</td><td>0,50</td><td>0,67</td><td>4,57</td><td>7,69</td><td>7,70</td><td>0,44</td><td>0,65</td><td>0,71</td></tr><tr><th>16000</th><td>0,38</td><td>–</td><td>0,42</td><td>9,58</td><td>–</td><td>13,58</td><td>0,62</td><td>–</td><td>0,87</td></tr></tbody></table></div>
+    </details>
+  </section>
+
+  <section>
+    <h2>Rango útil y ventanas de integración</h2>
+    <h3>Elección del T20</h3>
+    <p>El T30 requiere que el decaimiento alcance los −35 dB. En la medición del Dixon Studio Theater, las bandas de 31,5 Hz, 63 Hz y 16 kHz no llegan a ese nivel dentro del tramo útil, por lo que su T30 no es válido. Por eso la comparación utiliza el T60 calculado a partir del T20.</p>
+    <div class="ancho"><table class="medidas"><thead><tr><th>Banda [Hz]</th><th>31,5</th><th>63</th><th>125</th><th>250</th><th>500</th><th>1000</th><th>2000</th><th>4000</th><th>8000</th><th>16000</th></tr></thead><tbody><tr><th>Límite [s]</th><td>1,00</td><td>0,75</td><td>0,815</td><td>1,00</td><td>1,00</td><td>1,00</td><td>1,00</td><td>0,755</td><td>0,628</td><td>0,214</td></tr><tr><th>Caída [dB]</th><td>31</td><td>29</td><td>45</td><td>45</td><td>54</td><td>53</td><td>53</td><td>49</td><td>55</td><td>33</td></tr></tbody></table></div>
+    <p class="pie">Límite del tramo útil fijado en cada banda y caída de nivel que alcanza en ese punto la recta de regresión.</p>
+    <h3>Desvío del C80 y el D50</h3>
+    <p>El programa integra las ventanas de 80 y 50 ms desde el inicio del archivo, pero en la medición el sonido directo llega a los 16 ms. Ese intervalo inicial reduce la energía temprana y, con ella, ambos parámetros. El T60 no se ve afectado, porque depende de la pendiente.</p>
+    <table class="medidas"><thead><tr><th>Dixon, 1 kHz</th><th>C80 [dB]</th><th>D50</th></tr></thead><tbody>
+      <tr><th>Desde el inicio del archivo</th><td>2,01</td><td>0,38</td></tr>
+      <tr><th>Desde el sonido directo</th><td>3,25</td><td>0,52</td></tr>
+      <tr><th>Open Air</th><td>3,07</td><td>0,52</td></tr>
+    </tbody></table>
+    <p class="pie">Inicio del sonido directo: primer punto a menos de 20 dB del máximo. Es una verificación posterior a la entrega, no incluida en el programa.</p>
+  </section>
+
+  <section>
+    <h2>Desarrollo</h2>
+    <dl class="etapas">
+      <dt>Generación y adquisición</dt><dd>Ruido rosa, sine sweep con filtro inverso, y reproducción y grabación simultáneas con selección del dispositivo de audio. La latencia se estima a partir del tiempo de ejecución</dd>
+      <dt>Preprocesamiento</dt><dd>Carga de archivos, obtención o síntesis de la respuesta al impulso, filtrado por bandas y escala logarítmica normalizada</dd>
+      <dt>Suavizado y cálculo</dt><dd>Se implementaron dos métodos de suavizado, la transformada de Hilbert y el promedio móvil. El cálculo final utiliza el promedio móvil</dd>
+      <dt>De la primera versión a la final</dt><dd>En el informe del 6 de junio de 2022, solo el T60 en 1 kHz era confiable, y C80 y D50 daban un único valor para todas las bandas. La versión final calcula todos los parámetros en las diez bandas y se comparó con REW y Open Air en cuatro respuestas al impulso, dos medidas y dos sintetizadas</dd>
+    </dl>
   </section>
 
   <section>
     <h2>Procesamiento</h2>
+    <ol class="cadena"><li>Respuesta al impulso</li><li>Filtro por bandas</li><li>Promedio móvil</li><li>Integral de Schroeder</li><li>Regresión lineal</li><li>Parámetros</li></ol>
+    <div class="formulas">
+      <p><b>Integral de Schroeder</b>E(t) = ∫<sub>t</sub><sup>∞</sup> p²(τ) dτ</p>
+      <p><b>Claridad</b>C80 = 10 log [ ∫<sub>0</sub><sup>80 ms</sup> p² dt / ∫<sub>80 ms</sub><sup>∞</sup> p² dt ]</p>
+      <p><b>Definición</b>D50 = ∫<sub>0</sub><sup>50 ms</sup> p² dt / ∫<sub>0</sub><sup>∞</sup> p² dt</p>
+      <p><b>Respuesta sintetizada</b>y(t) = ∑ e<sup>−6,91 t / T60ᵢ</sup> cos(2π fᵢ t)</p>
+    </div>
     <div class="dos">
       <dl>
-        <dt>Medición</dt><dd>Sine sweep logarítmico y filtro inverso. La convolución de ambos da la respuesta al impulso. También genera ruido rosa para ajustar el nivel de la fuente</dd>
-        <dt>Filtrado</dt><dd>Butterworth por bandas de octava o de tercio de octava, según IEC 61260</dd>
-        <dt>Suavizado</dt><dd>Promedio móvil sobre la señal filtrada</dd>
-        <dt>Decaimiento</dt><dd>Integral de Schroeder en dB, con límite de integración elegido por el usuario en cada banda</dd>
-        <dt>Regresión</dt><dd>Cuadrados mínimos sobre el tramo útil</dd>
-        <dt>Parámetros</dt><dd>EDT, T60 a partir de T10, T20 y T30, C80 y D50, según ISO 3382</dd>
+        <dt>Medición</dt><dd>Sine sweep logarítmico de 20 Hz a 20 kHz, de 10 s a 44,1 kHz, y filtro inverso con compensación de amplitud. La respuesta al impulso se obtiene por convolución mediante FFT. Para ajustar el nivel de la fuente, genera ruido rosa con el algoritmo de Voss-McCartney, de 16 fuentes</dd>
+        <dt>Filtrado</dt><dd>Pasabanda Butterworth, diseñado con orden 4 y aplicado en secciones de segundo orden. Diez bandas de octava, de 31,5 Hz a 16 kHz, o treinta de tercio de octava, de 25 Hz a 20 kHz, según IEC 61260</dd>
+        <dt>Suavizado</dt><dd>Promedio móvil sobre la señal filtrada, con L = 10 (ventana de unos 0,1 ms a 96 kHz)</dd>
+        <dt>Decaimiento</dt><dd>Integral de Schroeder, normalizada y en dB. En cada banda, el usuario fija el límite del tramo útil para excluir el ruido de fondo</dd>
+        <dt>Regresión</dt><dd>Cuadrados mínimos en forma matricial sobre el tramo útil, con origen en 0 dB</dd>
+        <dt>Parámetros</dt><dd>Sobre la recta de regresión, EDT de 0 a −10 dB y T60 desde −5 dB hasta −15 (T10), −25 (T20) y −35 dB (T30), extrapolados a 60 dB. Sobre la señal filtrada y suavizada, C80 y D50. Definiciones según ISO 3382</dd>
         <dt>Herramientas</dt><dd>NumPy, SciPy, Matplotlib, pandas, SoundFile y sounddevice</dd>
       </dl>
 <pre><code># Integral de Schroeder
@@ -183,6 +221,16 @@ D_50 = (np.sum(p2[0:t]) / np.sum(p2[0:]))</code></pre>
   .dos dd { margin: 0 0 11px; }
   .dos pre { margin: 0; padding: 20px clamp(16px, 2.4vw, 28px); background: var(--panel); overflow-x: auto; font: 15px/1.6 ui-monospace, Consolas, Menlo, monospace; }
   .dos code { font: inherit; }
+  .param h3 { margin: 26px 0 8px; }
+  .param .pie { font-size: 15px; margin: 10px 0 0; }
+  .ancho { overflow-x: auto; } .medidas { margin-top: 14px; } .param .medidas th[colspan] { text-align: center; } .param .medidas :is(td, th) { padding-right: 16px; white-space: nowrap; }
+  .param .medidas tbody th, .param .medidas th:first-child { text-align: left; }
+  .etapas { margin: 0; max-width: 46em; } .etapas dt { font-weight: 700; border-top: 1px solid color-mix(in srgb, var(--texto) 25%, transparent); padding-top: 9px; } .etapas dd { margin: 0 0 14px; }
+  .cadena { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 30px; }
+  .cadena li { position: relative; background: var(--panel); padding: 10px 14px; font-weight: 700; font-size: 16px; }
+  .cadena li:not(:last-child)::after { content: "→"; position: absolute; right: -24px; font-weight: 400; }
+  .formulas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 40px; margin: 26px 0; } .formulas p { margin: 0; } .formulas b { display: block; } .formulas sub, .formulas sup { font-size: .7em; line-height: 0; }
+  @media (max-width: 640px) { .formulas { grid-template-columns: 1fr; } }
   .origen { margin-top: 26px; }
   @media (max-width: 860px) {
     .dos { grid-template-columns: 1fr; }
@@ -229,7 +277,7 @@ def preparar_propio():
         raise ValueError("AVISO:El archivo no tiene señal en el canal 1.")
     canal = canal[np.argmax(np.abs(canal)):][:int(6 * fs)]
     if len(canal) < 0.3 * fs:
-        raise ValueError("AVISO:El archivo es muy corto: hacen falta al menos 0,3 s después del máximo.")
+        raise ValueError("AVISO:El archivo es muy corto: se requieren al menos 0,3 s después del máximo.")
     sf.write("propio.wav", canal / np.max(np.abs(canal)), fs, subtype="FLOAT")
 
 async def correr(audio, pulgadas_x, pulgadas_y, pixeles):
@@ -332,7 +380,7 @@ onmessage = async ({ data: d }) => {
     console.error(texto);
     const aviso = /AVISO:(.*)/.exec(texto), lectura = /LibsndfileError/.test(texto);
     if (!aviso && !lectura) apagar();
-    alInicio(aviso ? aviso[1] : lectura ? "No se pudo leer el archivo. Tiene que ser un .wav." : "No se pudo abrir el programa. Revisá la conexión y probá de nuevo.");
+    alInicio(aviso ? aviso[1] : lectura ? "No se pudo leer el archivo. Tiene que ser un .wav." : "No se pudo abrir el programa. Revisá la conexión y volvé a intentar.");
   }
   $("cerrar").addEventListener("click", () => {
     if (!$("escritorio").dataset.fin) apagar();          // si estaba a medio correr, se corta
@@ -363,7 +411,7 @@ onmessage = async ({ data: d }) => {
       $("pasar").hidden = false;
       ver(5);                                            // 1000 Hz
       irAResultados();
-      $("aviso").textContent = "Señal suavizada, integral de Schroeder y regresión. Cambiá de banda con las flechas.";
+      $("aviso").textContent = "Señal suavizada, integral de Schroeder y regresión. Las flechas cambian de banda.";
     }
   }
 
@@ -397,9 +445,9 @@ onmessage = async ({ data: d }) => {
     $("entrada").hidden = false;
     $("limite").value = propuesto ? escribir(propuesto) : "";
     $("limite").classList.remove("mal");
-    $("todas").textContent = propuesto ? "Usar los límites del TP en todas" : "Usar este límite en las que faltan";
+    $("todas").textContent = propuesto ? "Usar los límites del TP en todas" : "Usar este límite en las bandas restantes";
     document.querySelector(".lamina").classList.add("elegir");
-    $("aviso").textContent = `Banda de ${BANDAS[banda]} Hz, ${banda + 1} de 10. Tocá el gráfico donde la integral deja de caer en línea recta.`;
+    $("aviso").textContent = `Banda de ${BANDAS[banda]} Hz, ${banda + 1} de 10. Seleccioná en el gráfico el punto donde la integral deja de ser lineal.`;
     marcar();
     $("terminal").scrollTop = $("terminal").scrollHeight;
   }
